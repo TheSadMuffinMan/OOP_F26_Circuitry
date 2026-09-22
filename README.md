@@ -1,29 +1,17 @@
 # OOP_F26_Circuitry
 
-## Final group project for Dr. Ram Basnet's CSCI375: Object Oriented Programming
-
-| Name | Value |
-| :--- | :--- |
-| **Course** | CSCI375 - Object Oriented Programming |
-| **Section** | 001 |
-| **Semester** | Fall 2026 |
-| **Repository** | https://github.com/TheSadMuffinMan/OOP_F26_Circuitry |
-
-## Team
+## Developers
 
 | Name | Mav Username | GitHub Username |
 | :--- | :--- | :--- |
 | Anthony Cade Streich | acstreich | TheSadMuffinMan |
-| | | |
-| | | |
+| June West| jmwest2 |someoneElse195 |
 
 ## Project
 
-Object-oriented models of the microcontroller hardware from a personal
-electronics repo: motors, H-bridge drivers, lasers, and controllers that
-currently exist as flat Arduino sketches.
+Object-oriented models of the microcontroller hardware from a personal electronics repo: motors, H-bridge drivers, lasers, and controllers that currently exist as flat Arduino sketches.
 
-## Layout
+## Repo Layout
 
 | Path | Contents |
 | :--- | :--- |
@@ -48,15 +36,14 @@ Or use `docker compose up -d` with the same `.env`.
 ## Running checks
 
 ```bash
-make all            # style, types, tests, clean
-make check-style    # flake8
-make check-type     # mypy --strict
-make run-test       # pytest
-make run-coverage   # pytest with coverage report
+make all # style, types, tests, clean
+make check-style # flake8
+make check-type # mypy --strict
+make run-test # pytest
+make run-coverage # pytest with coverage report
 ```
 
-`make all` runs in CI on every push and pull request to `main`, and the
-pre-push hook runs it locally before anything lands on `main`.
+`make all` runs in CI on every push and pull request to `main`, and the pre-push hook runs it locally before anything lands on `main`.
 
 ## Branching
 
