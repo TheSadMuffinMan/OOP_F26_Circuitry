@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html><head></head><body style="color: rgb(32, 33, 34); font-family: verdana, sans-serif;"><div>
+<div>
+<h1 paraeid="{394a5f50-1f37-45fe-bf19-ddec810d1f1a}{117}" paraid="1952673226" style="text-align: center;"><span xml:lang="EN-US" data-contrast="auto">Dev Env, Docker &amp; Python Review</span></h1>
+<h2 paraeid="{394a5f50-1f37-45fe-bf19-ddec810d1f1a}{117}" paraid="1952673226" style="text-align: center;"><span xml:lang="EN-US" data-contrast="auto">100 Possible Points</span></h2>
+</div>
+<div><hr></div>
+<div>
+<p paraeid="{394a5f50-1f37-45fe-bf19-ddec810d1f1a}{145}" paraid="1824745548"><span xml:lang="EN" data-contrast="auto"></span><span data-ccp-props="{}">&nbsp;</span></p>
+</div>
+<div>
+<h2 paraeid="{394a5f50-1f37-45fe-bf19-ddec810d1f1a}{149}" paraid="1952673228"><span xml:lang="EN-US" data-contrast="auto">I. Set up GitHub Codespace and Docker Dev Environment</span><span data-ccp-props="{&quot;335551550&quot;:2,&quot;335551620&quot;:2}">&nbsp;</span></h2>
+</div>
+<div><hr></div>
+<div>
+<p paraeid="{394a5f50-1f37-45fe-bf19-ddec810d1f1a}{177}" paraid="1140956653"><span xml:lang="EN" data-contrast="auto"></span><span data-ccp-props="{&quot;335551550&quot;:2,&quot;335551620&quot;:2,&quot;335559731&quot;:0}">&nbsp;</span><strong><span xml:lang="EN-US" data-contrast="auto">NOTE: Use your personal email whenever you need to create an account to continue using the service after graduation.</span><span data-ccp-props="{&quot;335551550&quot;:1,&quot;335551620&quot;:1,&quot;335559731&quot;:0}">&nbsp;</span></strong></p>
+</div>
+<div>
+<ol style="list-style-type: decimal;" start="1" role="list">
+<li role="listitem" data-aria-level="1" data-aria-posinset="1" data-list-defn-props="{&quot;335552541&quot;:0,&quot;335559685&quot;:720,&quot;335559991&quot;:360,&quot;469769242&quot;:[65533,0],&quot;469777803&quot;:&quot;left&quot;,&quot;469777804&quot;:&quot;%1.&quot;,&quot;469777815&quot;:&quot;hybridMultilevel&quot;}" data-listid="1" data-font="" data-leveltext="%1." aria-setsize="-1">
+<p paraeid="{394a5f50-1f37-45fe-bf19-ddec810d1f1a}{199}" paraid="1114636135"><span xml:lang="EN-US" data-contrast="auto">Create a GitHub account (</span><span data-ccp-charstyle="Hyperlink"><a href="https://github.com" data-verified-link="true">https://github.com</a>)</span><span xml:lang="EN-US" data-contrast="auto"> if you don’t have one.</span><span data-ccp-props="{&quot;134233117&quot;:false,&quot;134233118&quot;:false,&quot;201341983&quot;:0,&quot;335551550&quot;:1,&quot;335551620&quot;:1,&quot;335559685&quot;:720,&quot;335559737&quot;:0,&quot;335559738&quot;:0,&quot;335559739&quot;:0,&quot;335559740&quot;:276,&quot;335559991&quot;:360}">&nbsp;</span></p>
+</li>
+</ol>
+</div>
+<div>
+<ol style="list-style-type: decimal;" start="2" role="list">
+<li role="listitem" data-aria-level="1" data-aria-posinset="2" data-list-defn-props="{&quot;335552541&quot;:0,&quot;335559685&quot;:720,&quot;335559991&quot;:360,&quot;469769242&quot;:[65533,0],&quot;469777803&quot;:&quot;left&quot;,&quot;469777804&quot;:&quot;%1.&quot;,&quot;469777815&quot;:&quot;hybridMultilevel&quot;}" data-listid="1" data-font="" data-leveltext="%1." aria-setsize="-1">
+<p paraeid="{394a5f50-1f37-45fe-bf19-ddec810d1f1a}{221}" paraid="1350769212"><span xml:lang="EN-US" data-contrast="auto">Create a private repository named OOP-&lt;Semester-YY&gt;, e.g., <strong>OOP-Fall-26</strong>.</span></p>
+</li>
+<li role="listitem" data-aria-level="1" data-aria-posinset="2" data-list-defn-props="{&quot;335552541&quot;:0,&quot;335559685&quot;:720,&quot;335559991&quot;:360,&quot;469769242&quot;:[65533,0],&quot;469777803&quot;:&quot;left&quot;,&quot;469777804&quot;:&quot;%1.&quot;,&quot;469777815&quot;:&quot;hybridMultilevel&quot;}" data-listid="1" data-font="" data-leveltext="%1." aria-setsize="-1">
+<p paraeid="{394a5f50-1f37-45fe-bf19-ddec810d1f1a}{221}" paraid="1350769212"><span xml:lang="EN-US" data-contrast="auto">Add <strong>rambasnet </strong></span><span data-ccp-props="{&quot;134233117&quot;:false,&quot;134233118&quot;:false,&quot;201341983&quot;:0,&quot;335551550&quot;:1,&quot;335551620&quot;:1,&quot;335559685&quot;:720,&quot;335559737&quot;:0,&quot;335559738&quot;:0,&quot;335559739&quot;:0,&quot;335559740&quot;:276,&quot;335559991&quot;:360}">as a collaborator with read-only access.</span></p>
+</li>
+<li role="listitem" data-aria-level="1" data-aria-posinset="2" data-list-defn-props="{&quot;335552541&quot;:0,&quot;335559685&quot;:720,&quot;335559991&quot;:360,&quot;469769242&quot;:[65533,0],&quot;469777803&quot;:&quot;left&quot;,&quot;469777804&quot;:&quot;%1.&quot;,&quot;469777815&quot;:&quot;hybridMultilevel&quot;}" data-listid="1" data-font="" data-leveltext="%1." aria-setsize="-1"><span data-ccp-props="{&quot;134233117&quot;:false,&quot;134233118&quot;:false,&quot;201341983&quot;:0,&quot;335551550&quot;:1,&quot;335551620&quot;:1,&quot;335559685&quot;:720,&quot;335559737&quot;:0,&quot;335559738&quot;:0,&quot;335559739&quot;:0,&quot;335559740&quot;:276,&quot;335559991&quot;:360}">Create a new Topic in <strong>Assessments -&gt; Individual GitHub Repository URL</strong> forum following the instructions there.</span></li>
+</ol>
+</div>
+<div>
+<ol style="list-style-type: decimal;" start="3" role="list">
+<li role="listitem" data-aria-level="1" data-aria-posinset="3" data-list-defn-props="{&quot;335552541&quot;:0,&quot;335559685&quot;:720,&quot;335559991&quot;:360,&quot;469769242&quot;:[65533,0],&quot;469777803&quot;:&quot;left&quot;,&quot;469777804&quot;:&quot;%1.&quot;,&quot;469777815&quot;:&quot;hybridMultilevel&quot;}" data-listid="1" data-font="Arial" data-leveltext="%1." aria-setsize="-1">
+<p paraeid="{22f9d33c-1915-4862-9e88-9751e7b483a8}{5}" paraid="1370746636"><span xml:lang="EN-US" data-contrast="auto">You can use `GitHub Codespaces` or configure your personal computer as a development environment. </span><span xml:lang="EN-US" data-contrast="none">All your Codespaces can be found here: </span><span data-ccp-charstyle="Hyperlink"><a href="https://github.com/codespaces" data-verified-link="true">https://github.com/codespaces</a></span><span xml:lang="EN-US" data-contrast="auto">. Note there's a monthly quota which you'll rarely go over when using Codespaces.</span></p>
+</li>
+</ol>
+</div>
+<div>
+<ol style="list-style-type: decimal;" start="4" role="list">
+<li role="listitem" data-aria-level="1" data-aria-posinset="4" data-list-defn-props="{&quot;335552541&quot;:0,&quot;335559685&quot;:720,&quot;335559991&quot;:360,&quot;469769242&quot;:[65533,0],&quot;469777803&quot;:&quot;left&quot;,&quot;469777804&quot;:&quot;%1.&quot;,&quot;469777815&quot;:&quot;hybridMultilevel&quot;}" data-listid="1" data-font="" data-leveltext="%1." aria-setsize="-1">
+<p paraeid="{22f9d33c-1915-4862-9e88-9751e7b483a8}{67}" paraid="585016702"><span xml:lang="EN-US" data-contrast="auto">Search and install the following essential extensions from the editor:</span><span data-ccp-props="{&quot;134233117&quot;:false,&quot;134233118&quot;:false,&quot;201341983&quot;:0,&quot;335551550&quot;:1,&quot;335551620&quot;:1,&quot;335559685&quot;:720,&quot;335559737&quot;:0,&quot;335559738&quot;:0,&quot;335559739&quot;:0,&quot;335559740&quot;:276,&quot;335559991&quot;:360}">&nbsp;</span></p>
+</li>
+</ol>
+</div>
+<div>
+<ol>
+<li style="list-style-type: none;">
+<ul role="list">
+<li role="listitem" data-aria-level="2" data-aria-posinset="1" data-list-defn-props="{&quot;335552541&quot;:0,&quot;335559685&quot;:1440,&quot;335559991&quot;:360,&quot;469769242&quot;:[65533,4],&quot;469777803&quot;:&quot;left&quot;,&quot;469777804&quot;:&quot;%2.&quot;,&quot;469777815&quot;:&quot;hybridMultilevel&quot;}" data-listid="1" data-font="" data-leveltext="%2." aria-setsize="-1">
+<p paraeid="{22f9d33c-1915-4862-9e88-9751e7b483a8}{85}" paraid="134108574"><span xml:lang="EN-US" data-contrast="auto">Python by Microsoft</span><span data-ccp-props="{&quot;134233117&quot;:false,&quot;134233118&quot;:false,&quot;201341983&quot;:0,&quot;335551550&quot;:1,&quot;335551620&quot;:1,&quot;335559737&quot;:0,&quot;335559738&quot;:0,&quot;335559739&quot;:0,&quot;335559740&quot;:276}">&nbsp;</span></p>
+</li>
+</ul>
+</li>
+</ol>
+</div>
+<div>
+<ul>
+<li style="list-style-type: none;">
+<ul role="list">
+<li role="listitem" data-aria-level="2" data-aria-posinset="2" data-list-defn-props="{&quot;335552541&quot;:0,&quot;335559685&quot;:1440,&quot;335559991&quot;:360,&quot;469769242&quot;:[65533,4],&quot;469777803&quot;:&quot;left&quot;,&quot;469777804&quot;:&quot;%2.&quot;,&quot;469777815&quot;:&quot;hybridMultilevel&quot;}" data-listid="1" data-font="" data-leveltext="%2." aria-setsize="-1">
+<p paraeid="{22f9d33c-1915-4862-9e88-9751e7b483a8}{93}" paraid="1033054248"><span xml:lang="EN-US" data-contrast="auto">Flake8 by Microsoft</span><span data-ccp-props="{&quot;134233117&quot;:false,&quot;134233118&quot;:false,&quot;201341983&quot;:0,&quot;335551550&quot;:1,&quot;335551620&quot;:1,&quot;335559737&quot;:0,&quot;335559738&quot;:0,&quot;335559739&quot;:0,&quot;335559740&quot;:276}">&nbsp;</span></p>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+<div>
+<ul>
+<li style="list-style-type: none;">
+<ul role="list">
+<li role="listitem" data-aria-level="2" data-aria-posinset="3" data-list-defn-props="{&quot;335552541&quot;:0,&quot;335559685&quot;:1440,&quot;335559991&quot;:360,&quot;469769242&quot;:[65533,4],&quot;469777803&quot;:&quot;left&quot;,&quot;469777804&quot;:&quot;%2.&quot;,&quot;469777815&quot;:&quot;hybridMultilevel&quot;}" data-listid="1" data-font="" data-leveltext="%2." aria-setsize="-1">
+<p paraeid="{22f9d33c-1915-4862-9e88-9751e7b483a8}{103}" paraid="1454831391"><span xml:lang="EN-US" data-contrast="auto">Docker by Microsoft</span><span data-ccp-props="{&quot;134233117&quot;:false,&quot;134233118&quot;:false,&quot;201341983&quot;:0,&quot;335551550&quot;:1,&quot;335551620&quot;:1,&quot;335559737&quot;:0,&quot;335559738&quot;:0,&quot;335559739&quot;:0,&quot;335559740&quot;:276}">&nbsp;</span></p>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+<div>
+<ul>
+<li style="list-style-type: none;">
+<ul role="list">
+<li role="listitem" data-aria-level="2" data-aria-posinset="4" data-list-defn-props="{&quot;335552541&quot;:0,&quot;335559685&quot;:1440,&quot;335559991&quot;:360,&quot;469769242&quot;:[65533,4],&quot;469777803&quot;:&quot;left&quot;,&quot;469777804&quot;:&quot;%2.&quot;,&quot;469777815&quot;:&quot;hybridMultilevel&quot;}" data-listid="1" data-font="" data-leveltext="%2." aria-setsize="-1">
+<p paraeid="{22f9d33c-1915-4862-9e88-9751e7b483a8}{111}" paraid="811796007"><span xml:lang="EN-US" data-contrast="auto">Autopep8 by Microsoft</span><span data-ccp-props="{&quot;134233117&quot;:false,&quot;134233118&quot;:false,&quot;201341983&quot;:0,&quot;335551550&quot;:1,&quot;335551620&quot;:1,&quot;335559737&quot;:0,&quot;335559738&quot;:0,&quot;335559739&quot;:0,&quot;335559740&quot;:276}">&nbsp;</span></p>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+<div>
+<ul>
+<li style="list-style-type: none;">
+<ul role="list">
+<li role="listitem" data-aria-level="2" data-aria-posinset="5" data-list-defn-props="{&quot;335552541&quot;:0,&quot;335559685&quot;:1440,&quot;335559991&quot;:360,&quot;469769242&quot;:[65533,4],&quot;469777803&quot;:&quot;left&quot;,&quot;469777804&quot;:&quot;%2.&quot;,&quot;469777815&quot;:&quot;hybridMultilevel&quot;}" data-listid="1" data-font="" data-leveltext="%2." aria-setsize="-1">
+<p paraeid="{22f9d33c-1915-4862-9e88-9751e7b483a8}{119}" paraid="20332342"><span xml:lang="EN-US" data-contrast="auto">Pylint by Microsoft</span><span data-ccp-props="{&quot;134233117&quot;:false,&quot;134233118&quot;:false,&quot;201341983&quot;:0,&quot;335551550&quot;:1,&quot;335551620&quot;:1,&quot;335559737&quot;:0,&quot;335559738&quot;:0,&quot;335559739&quot;:0,&quot;335559740&quot;:276}">&nbsp;</span></p>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+<div>
+<ul>
+<li style="list-style-type: none;">
+<ul role="list">
+<li role="listitem" data-aria-level="2" data-aria-posinset="6" data-list-defn-props="{&quot;335552541&quot;:0,&quot;335559685&quot;:1440,&quot;335559991&quot;:360,&quot;469769242&quot;:[65533,4],&quot;469777803&quot;:&quot;left&quot;,&quot;469777804&quot;:&quot;%2.&quot;,&quot;469777815&quot;:&quot;hybridMultilevel&quot;}" data-listid="1" data-font="" data-leveltext="%2." aria-setsize="-1">
+<p paraeid="{22f9d33c-1915-4862-9e88-9751e7b483a8}{127}" paraid="471264687"><span xml:lang="EN-US" data-contrast="auto">Remote Explorer by Microsoft</span><span data-ccp-props="{&quot;134233117&quot;:false,&quot;134233118&quot;:false,&quot;201341983&quot;:0,&quot;335551550&quot;:1,&quot;335551620&quot;:1,&quot;335559737&quot;:0,&quot;335559738&quot;:0,&quot;335559739&quot;:0,&quot;335559740&quot;:276}">&nbsp;</span></p>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+<div>
+<ul>
+<li style="list-style-type: none;">
+<ul role="list">
+<li role="listitem" data-aria-level="2" data-aria-posinset="7" data-list-defn-props="{&quot;335552541&quot;:0,&quot;335559685&quot;:1440,&quot;335559991&quot;:360,&quot;469769242&quot;:[65533,4],&quot;469777803&quot;:&quot;left&quot;,&quot;469777804&quot;:&quot;%2.&quot;,&quot;469777815&quot;:&quot;hybridMultilevel&quot;}" data-listid="1" data-font="" data-leveltext="%2." aria-setsize="-1">
+<p paraeid="{22f9d33c-1915-4862-9e88-9751e7b483a8}{133}" paraid="2001514985"><span xml:lang="EN-US" data-contrast="auto">PDF Viewer by Mathematic Inc.</span><span data-ccp-props="{&quot;134233117&quot;:false,&quot;134233118&quot;:false,&quot;201341983&quot;:0,&quot;335551550&quot;:1,&quot;335551620&quot;:1,&quot;335559737&quot;:0,&quot;335559738&quot;:0,&quot;335559739&quot;:0,&quot;335559740&quot;:276}">&nbsp;</span></p>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+<div>
+<ul>
+<li style="list-style-type: none;">
+<ul role="list">
+<li role="listitem" data-aria-level="2" data-aria-posinset="8" data-list-defn-props="{&quot;335552541&quot;:0,&quot;335559685&quot;:1440,&quot;335559991&quot;:360,&quot;469769242&quot;:[65533,4],&quot;469777803&quot;:&quot;left&quot;,&quot;469777804&quot;:&quot;%2.&quot;,&quot;469777815&quot;:&quot;hybridMultilevel&quot;}" data-listid="1" data-font="" data-leveltext="%2." aria-setsize="-1">
+<p paraeid="{22f9d33c-1915-4862-9e88-9751e7b483a8}{143}" paraid="922213350"><span xml:lang="EN-US" data-contrast="auto">PlantUML by jebbs</span><span data-ccp-props="{&quot;134233117&quot;:false,&quot;134233118&quot;:false,&quot;201341983&quot;:0,&quot;335551550&quot;:1,&quot;335551620&quot;:1,&quot;335559685&quot;:1440,&quot;335559737&quot;:0,&quot;335559738&quot;:0,&quot;335559739&quot;:0,&quot;335559740&quot;:276,&quot;335559991&quot;:360}">&nbsp;</span></p>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<div>
+<div>
+<ul>
+<li style="list-style-type: none;">
+<ul role="list">
+<li role="listitem" data-aria-level="2" data-aria-posinset="9" data-list-defn-props="{&quot;335552541&quot;:0,&quot;335559685&quot;:1440,&quot;335559991&quot;:360,&quot;469769242&quot;:[65533,4],&quot;469777803&quot;:&quot;left&quot;,&quot;469777804&quot;:&quot;%2.&quot;,&quot;469777815&quot;:&quot;hybridMultilevel&quot;}" data-listid="1" data-font="" data-leveltext="%2." aria-setsize="-1">
+<p paraeid="{22f9d33c-1915-4862-9e88-9751e7b483a8}{153}" paraid="1119204255"><span xml:lang="EN-US" data-contrast="auto">Live Server by Ritwick Dey</span><span data-ccp-props="{&quot;134233117&quot;:false,&quot;134233118&quot;:false,&quot;201341983&quot;:0,&quot;335551550&quot;:1,&quot;335551620&quot;:1,&quot;335559685&quot;:1440,&quot;335559737&quot;:0,&quot;335559738&quot;:0,&quot;335559739&quot;:0,&quot;335559740&quot;:276,&quot;335559991&quot;:360}">&nbsp;</span></p>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+<div>
+<ul>
+<li style="list-style-type: none;">
+<ul role="list">
+<li role="listitem" data-aria-level="2" data-aria-posinset="10" data-list-defn-props="{&quot;335552541&quot;:0,&quot;335559685&quot;:1440,&quot;335559991&quot;:360,&quot;469769242&quot;:[65533,4],&quot;469777803&quot;:&quot;left&quot;,&quot;469777804&quot;:&quot;%2.&quot;,&quot;469777815&quot;:&quot;hybridMultilevel&quot;}" data-listid="1" data-font="" data-leveltext="%2." aria-setsize="-1">
+<p paraeid="{22f9d33c-1915-4862-9e88-9751e7b483a8}{163}" paraid="1433171311"><span xml:lang="EN-US" data-contrast="auto">autoDocstrings by Nils Werner</span><span data-ccp-props="{&quot;134233117&quot;:false,&quot;134233118&quot;:false,&quot;201341983&quot;:0,&quot;335551550&quot;:1,&quot;335551620&quot;:1,&quot;335559685&quot;:1440,&quot;335559737&quot;:0,&quot;335559738&quot;:0,&quot;335559739&quot;:0,&quot;335559740&quot;:276,&quot;335559991&quot;:360}">&nbsp;</span></p>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+<div>
+<ol style="list-style-type: decimal;" start="5" role="list">
+<li role="listitem" data-aria-level="1" data-aria-posinset="5" data-list-defn-props="{&quot;335552541&quot;:0,&quot;335559685&quot;:720,&quot;335559991&quot;:360,&quot;469769242&quot;:[65533,0],&quot;469777803&quot;:&quot;left&quot;,&quot;469777804&quot;:&quot;%1.&quot;,&quot;469777815&quot;:&quot;hybridMultilevel&quot;}" data-listid="1" data-font="" data-leveltext="%1." aria-setsize="-1">
+<p paraeid="{22f9d33c-1915-4862-9e88-9751e7b483a8}{175}" paraid="204448230"><span xml:lang="EN-US" data-contrast="auto">Change Codespace’s default shell to zsh on VS Code “User settings Json” - see: </span><a rel="noreferrer noopener" target="_blank" href="https://docs.github.com/en/codespaces/customizing-your-codespace/changing-the-shell-in-a-codespace#setting-the-default-shell-in-vs-code" data-verified-link="true"><span data-ccp-charstyle="Hyperlink">https://docs.github.com/en/codespaces/customizing-your-codespace/changing-the-shell-in-a-codespace#setting-the-default-shell-in-vs-code</span></a><span xml:lang="EN-US" data-contrast="auto">&nbsp;</span><span data-ccp-props="{&quot;134233117&quot;:false,&quot;134233118&quot;:false,&quot;201341983&quot;:0,&quot;335551550&quot;:1,&quot;335551620&quot;:1,&quot;335559737&quot;:0,&quot;335559738&quot;:0,&quot;335559739&quot;:0,&quot;335559740&quot;:276}">&nbsp;</span></p>
+</li>
+</ol>
+</div>
+<div>
+<ul>
+<li style="list-style-type: none;">
+<ul role="list">
+<li role="listitem" data-aria-level="2" data-aria-posinset="1" data-list-defn-props="{&quot;335552541&quot;:0,&quot;335559685&quot;:1440,&quot;335559991&quot;:360,&quot;469769242&quot;:[65533,4],&quot;469777803&quot;:&quot;left&quot;,&quot;469777804&quot;:&quot;%2.&quot;,&quot;469777815&quot;:&quot;hybridMultilevel&quot;}" data-listid="1" data-font="" data-leveltext="%2." aria-setsize="-1">
+<p paraeid="{22f9d33c-1915-4862-9e88-9751e7b483a8}{206}" paraid="1959683760"><span xml:lang="EN-US" data-contrast="auto">Add the following line before closing } at the end: </span><span xml:lang="EN-US" data-contrast="none">"terminal.integrated.defaultProfile.linux": "zsh",</span><span data-ccp-props="{&quot;134233117&quot;:false,&quot;134233118&quot;:false,&quot;201341983&quot;:0,&quot;335551550&quot;:1,&quot;335551620&quot;:1,&quot;335559685&quot;:1440,&quot;335559737&quot;:0,&quot;335559738&quot;:0,&quot;335559739&quot;:0,&quot;335559740&quot;:276}">&nbsp;</span></p>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+<div>
+<ol style="list-style-type: decimal;" start="6" role="list">
+<li role="listitem" data-aria-level="1" data-aria-posinset="6" data-list-defn-props="{&quot;335552541&quot;:0,&quot;335559685&quot;:720,&quot;335559991&quot;:360,&quot;469769242&quot;:[65533,0],&quot;469777803&quot;:&quot;left&quot;,&quot;469777804&quot;:&quot;%1.&quot;,&quot;469777815&quot;:&quot;hybridMultilevel&quot;}" data-listid="1" data-font="" data-leveltext="%1." aria-setsize="-1">
+<p paraeid="{22f9d33c-1915-4862-9e88-9751e7b483a8}{234}" paraid="972013518"><span xml:lang="EN-US" data-contrast="auto">Configure zsh for syntax highlighting and auto-suggestion</span><span data-ccp-props="{&quot;134233117&quot;:false,&quot;134233118&quot;:false,&quot;201341983&quot;:0,&quot;335551550&quot;:1,&quot;335551620&quot;:1,&quot;335559737&quot;:0,&quot;335559738&quot;:0,&quot;335559739&quot;:0,&quot;335559740&quot;:276}">&nbsp;</span></p>
+</li>
+</ol>
+</div>
+<div>
+<ul>
+<li style="list-style-type: none;">
+<ul role="list">
+<li role="listitem" data-aria-level="2" data-aria-posinset="1" data-list-defn-props="{&quot;335552541&quot;:0,&quot;335559685&quot;:1440,&quot;335559991&quot;:360,&quot;469769242&quot;:[65533,4],&quot;469777803&quot;:&quot;left&quot;,&quot;469777804&quot;:&quot;%2.&quot;,&quot;469777815&quot;:&quot;hybridMultilevel&quot;}" data-listid="1" data-font="" data-leveltext="%2." aria-setsize="-1">
+<p paraeid="{22f9d33c-1915-4862-9e88-9751e7b483a8}{244}" paraid="505853524"><span xml:lang="EN-US" data-contrast="auto">Clone the auto-suggestion GitHub repository</span><span data-ccp-props="{&quot;134233117&quot;:false,&quot;134233118&quot;:false,&quot;201341983&quot;:0,&quot;335551550&quot;:1,&quot;335551620&quot;:1,&quot;335559737&quot;:0,&quot;335559738&quot;:0,&quot;335559739&quot;:0,&quot;335559740&quot;:276}">&nbsp;</span></p>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+<div>
+<ul>
+<li style="list-style-type: none;">
+<ul>
+<li paraeid="{22f9d33c-1915-4862-9e88-9751e7b483a8}{254}" paraid="862607613"><span xml:lang="EN-US" data-contrast="auto">$ git clone <a href="https://github.com/zsh-users/zsh-autosuggestions" data-verified-link="true">https://github.com/zsh-users/zsh-autosuggestions</a> ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions</span><span data-ccp-props="{&quot;134233117&quot;:false,&quot;134233118&quot;:false,&quot;201341983&quot;:0,&quot;335551550&quot;:1,&quot;335551620&quot;:1,&quot;335559685&quot;:720,&quot;335559731&quot;:720,&quot;335559737&quot;:0,&quot;335559738&quot;:0,&quot;335559739&quot;:0,&quot;335559740&quot;:276}">&nbsp;</span></li>
+</ul>
+</li>
+</ul>
+</div>
+<div>
+<ol style="list-style-type: lower-alpha;" start="2" role="list">
+<li role="listitem" data-aria-level="2" data-aria-posinset="2" data-list-defn-props="{&quot;335552541&quot;:0,&quot;335559685&quot;:1440,&quot;335559991&quot;:360,&quot;469769242&quot;:[65533,4],&quot;469777803&quot;:&quot;left&quot;,&quot;469777804&quot;:&quot;%2.&quot;,&quot;469777815&quot;:&quot;hybridMultilevel&quot;}" data-listid="1" data-font="" data-leveltext="%2." aria-setsize="-1">
+<p paraeid="{725926c7-3ddb-433e-b948-dfc3eb434b70}{25}" paraid="182343975"><span xml:lang="EN" data-contrast="auto">Clone syntax-highlighting plugin</span><span data-ccp-props="{}">&nbsp;</span></p>
+</li>
+</ol>
+</div>
+<div>
+<ul>
+<li style="list-style-type: none;">
+<ul>
+<li paraeid="{725926c7-3ddb-433e-b948-dfc3eb434b70}{31}" paraid="170065835"><span xml:lang="EN-US" data-contrast="auto">$ git clone <a href="https://github.com/zsh-users/zsh-syntax-highlighting.git" data-verified-link="true">https://github.com/zsh-users/zsh-syntax-highlighting.git</a> ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting</span><span data-ccp-props="{&quot;335559685&quot;:720,&quot;335559731&quot;:720}">&nbsp;</span></li>
+</ul>
+</li>
+</ul>
+</div>
+<div>
+<ol style="list-style-type: lower-alpha;" start="3" role="list">
+<li role="listitem" data-aria-level="2" data-aria-posinset="3" data-list-defn-props="{&quot;335552541&quot;:0,&quot;335559685&quot;:1440,&quot;335559991&quot;:360,&quot;469769242&quot;:[65533,4],&quot;469777803&quot;:&quot;left&quot;,&quot;469777804&quot;:&quot;%2.&quot;,&quot;469777815&quot;:&quot;hybridMultilevel&quot;}" data-listid="1" data-font="" data-leveltext="%2." aria-setsize="-1">
+<p paraeid="{725926c7-3ddb-433e-b948-dfc3eb434b70}{57}" paraid="2002694411"><span xml:lang="EN-US" data-contrast="auto">Open and edit ~/.zshrc file</span><span data-ccp-props="{}">&nbsp;</span></p>
+</li>
+</ol>
+</div>
+<div>
+<ul>
+<li style="list-style-type: none;">
+<ul>
+<li paraeid="{725926c7-3ddb-433e-b948-dfc3eb434b70}{71}" paraid="1578238087"><span xml:lang="EN-US" data-contrast="auto">$ nano ~/.zshrc</span><span data-ccp-props="{&quot;335559685&quot;:1440}">&nbsp;</span></li>
+</ul>
+</li>
+</ul>
+</div>
+<div>
+<p paraeid="{725926c7-3ddb-433e-b948-dfc3eb434b70}{83}" paraid="27864200"><span xml:lang="EN-US" data-contrast="auto">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Find plugins=(git) line and edit it to look like the following:</span><span data-ccp-props="{&quot;335559685&quot;:720}">&nbsp;</span></p>
+</div>
+<div>
+<ul>
+<li style="list-style-type: none;">
+<ul>
+<li paraeid="{725926c7-3ddb-433e-b948-dfc3eb434b70}{93}" paraid="985376781"><span xml:lang="EN-US" data-contrast="auto">plugins=(git zsh-autosuggestions zsh-syntax-highlighting)</span><span data-ccp-props="{&quot;335559685&quot;:720,&quot;335559731&quot;:720}">&nbsp;</span></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<div>
+<div>
+<ol style="list-style-type: lower-alpha;" start="4" role="list">
+<li role="listitem" data-aria-level="2" data-aria-posinset="4" data-list-defn-props="{&quot;335552541&quot;:0,&quot;335559685&quot;:1440,&quot;335559991&quot;:360,&quot;469769242&quot;:[65533,4],&quot;469777803&quot;:&quot;left&quot;,&quot;469777804&quot;:&quot;%2.&quot;,&quot;469777815&quot;:&quot;hybridMultilevel&quot;}" data-listid="1" data-font="" data-leveltext="%2." aria-setsize="-1">
+<p paraeid="{725926c7-3ddb-433e-b948-dfc3eb434b70}{115}" paraid="2009355663"><span xml:lang="EN-US" data-contrast="auto">Save and exit the file</span><span data-ccp-props="{}"></span></p>
+</li>
+</ol>
+</div>
+<div>
+<h2 paraeid="{725926c7-3ddb-433e-b948-dfc3eb434b70}{133}" paraid="452917193"><span xml:lang="EN-US" data-contrast="none">II. Set up Docker Container for this course</span><span data-ccp-props="{&quot;134233117&quot;:false,&quot;134233118&quot;:false,&quot;201341983&quot;:0,&quot;335551550&quot;:2,&quot;335551620&quot;:2,&quot;335559737&quot;:0,&quot;335559738&quot;:0,&quot;335559739&quot;:0,&quot;335559740&quot;:276}"> </span><span data-ccp-props="{&quot;134233117&quot;:false,&quot;134233118&quot;:false,&quot;201341983&quot;:0,&quot;335551550&quot;:2,&quot;335551620&quot;:2,&quot;335559685&quot;:720,&quot;335559737&quot;:0,&quot;335559738&quot;:0,&quot;335559739&quot;:0,&quot;335559740&quot;:276}">&nbsp;</span></h2>
+<hr></div>
+<div>
+<ol>
+<li paraeid="{725926c7-3ddb-433e-b948-dfc3eb434b70}{143}" paraid="1163666707"><span xml:lang="EN-US" data-contrast="none">Set up Docker and CI-CD for your repository</span><span data-ccp-props="{&quot;134233117&quot;:false,&quot;134233118&quot;:false,&quot;201341983&quot;:0,&quot;335551550&quot;:1,&quot;335551620&quot;:1,&quot;335559737&quot;:0,&quot;335559738&quot;:0,&quot;335559739&quot;:0,&quot;335559740&quot;:276}"> </span></li>
+<li paraeid="{725926c7-3ddb-433e-b948-dfc3eb434b70}{143}" paraid="1163666707"><span xml:lang="EN-US" data-contrast="none">Follow the instructions from the README here: </span><a rel="noreferrer noopener" target="_blank" href="https://github.com/rambasnet/course-container" data-verified-link="true"><span data-ccp-charstyle="Hyperlink">https://github.com/rambasnet/course-container</span></a><span xml:lang="EN-US" data-contrast="none"></span><span data-ccp-props="{&quot;134233117&quot;:false,&quot;134233118&quot;:false,&quot;201341983&quot;:0,&quot;335551550&quot;:1,&quot;335551620&quot;:1,&quot;335559737&quot;:0,&quot;335559738&quot;:0,&quot;335559739&quot;:0,&quot;335559740&quot;:276}">&nbsp;</span></li>
+</ol>
+</div>
+<div>
+<p paraeid="{725926c7-3ddb-433e-b948-dfc3eb434b70}{166}" paraid="68478483"><span xml:lang="EN-US" data-contrast="none"></span><span data-ccp-props="{&quot;134233117&quot;:false,&quot;134233118&quot;:false,&quot;201341983&quot;:0,&quot;335551550&quot;:1,&quot;335551620&quot;:1,&quot;335559685&quot;:360,&quot;335559737&quot;:0,&quot;335559738&quot;:0,&quot;335559739&quot;:0,&quot;335559740&quot;:276}">&nbsp;</span></p>
+<h2 paraeid="{725926c7-3ddb-433e-b948-dfc3eb434b70}{166}" paraid="68478483"><span xml:lang="EN" data-contrast="none">III. Review Python Fundamentals &amp; Git Best Practices</span><span data-ccp-props="{&quot;134233117&quot;:false,&quot;134233118&quot;:false,&quot;201341983&quot;:0,&quot;335551550&quot;:2,&quot;335551620&quot;:2,&quot;335559737&quot;:0,&quot;335559738&quot;:0,&quot;335559739&quot;:0,&quot;335559740&quot;:276}">&nbsp;</span></h2>
+</div>
+<div><hr>
+<p paraeid="{725926c7-3ddb-433e-b948-dfc3eb434b70}{176}" paraid="909403727"><span xml:lang="EN" data-contrast="none"></span><span xml:lang="EN" data-contrast="none">Take the following quizzes until you receive 100% to get familiar with the Python fundamentals and syntax from:</span><span xml:lang="EN" data-contrast="none"> </span><a rel="noreferrer noopener" target="_blank" href="https://realpython.com/quizzes/" data-verified-link="true"><span data-ccp-charstyle="Hyperlink">https://realpython.com/quizzes/</span></a><span xml:lang="EN" data-contrast="none"></span><span data-ccp-props="{&quot;201341983&quot;:0,&quot;335559685&quot;:0,&quot;335559740&quot;:276}"> </span><span xml:lang="EN" data-contrast="auto"></span><span data-ccp-props="{&quot;201341983&quot;:0,&quot;335559685&quot;:0,&quot;335559740&quot;:276}">&nbsp;</span></p>
+</div>
+<div>
+<p paraeid="{725926c7-3ddb-433e-b948-dfc3eb434b70}{197}" paraid="671514701"><span xml:lang="EN-US" data-contrast="none">Take two screenshots: </span><span xml:lang="EN-US" data-contrast="none">the first attempt scores and the final attempt when you receive 100%, and n</span><span xml:lang="EN" data-contrast="none">ame your screenshots appropriately, e.g.:</span><span data-ccp-props="{&quot;201341983&quot;:0,&quot;335559685&quot;:0,&quot;335559740&quot;:276}">&nbsp;</span></p>
+</div>
+<div>
+<ol>
+<li style="list-style-type: none;">
+<ol style="list-style-type: lower-roman;" role="list">
+<li role="listitem" data-aria-level="3" data-aria-posinset="1" data-list-defn-props="{&quot;335552541&quot;:0,&quot;335559685&quot;:2160,&quot;335559991&quot;:360,&quot;469769242&quot;:[65533,2],&quot;469777803&quot;:&quot;right&quot;,&quot;469777804&quot;:&quot;%3.&quot;,&quot;469777815&quot;:&quot;hybridMultilevel&quot;}" data-listid="33" data-font="Arial" data-leveltext="%3." aria-setsize="-1">
+<p paraeid="{725926c7-3ddb-433e-b948-dfc3eb434b70}{209}" paraid="2089032610"><span xml:lang="EN" data-contrast="none">10-Dictionary-First.png</span></p>
+</li>
+<li role="listitem" data-aria-level="3" data-aria-posinset="1" data-list-defn-props="{&quot;335552541&quot;:0,&quot;335559685&quot;:2160,&quot;335559991&quot;:360,&quot;469769242&quot;:[65533,2],&quot;469777803&quot;:&quot;right&quot;,&quot;469777804&quot;:&quot;%3.&quot;,&quot;469777815&quot;:&quot;hybridMultilevel&quot;}" data-listid="33" data-font="Arial" data-leveltext="%3." aria-setsize="-1">
+<p paraeid="{725926c7-3ddb-433e-b948-dfc3eb434b70}{209}" paraid="2089032610"><span xml:lang="EN" data-contrast="none"></span><span xml:lang="EN" data-contrast="none">10-Dictionary-Final.png</span></p>
+</li>
+<li role="listitem" data-aria-level="3" data-aria-posinset="1" data-list-defn-props="{&quot;335552541&quot;:0,&quot;335559685&quot;:2160,&quot;335559991&quot;:360,&quot;469769242&quot;:[65533,2],&quot;469777803&quot;:&quot;right&quot;,&quot;469777804&quot;:&quot;%3.&quot;,&quot;469777815&quot;:&quot;hybridMultilevel&quot;}" data-listid="33" data-font="Arial" data-leveltext="%3." aria-setsize="-1"><span xml:lang="EN" data-contrast="none">10-Dictionary-First-Final.png</span></li>
+</ol>
+</li>
+</ol>
+</div>
+<div>
+<ol style="list-style-type: decimal;" start="1" role="list">
+<li role="listitem" data-aria-level="1" data-aria-posinset="1" data-list-defn-props="{&quot;335552541&quot;:0,&quot;335559685&quot;:360,&quot;335559991&quot;:360,&quot;469769226&quot;:&quot;Arial&quot;,&quot;469769242&quot;:[65533,0],&quot;469777803&quot;:&quot;left&quot;,&quot;469777804&quot;:&quot;%1.&quot;,&quot;469777815&quot;:&quot;hybridMultilevel&quot;}" data-listid="20" data-font="Arial" data-leveltext="%1." aria-setsize="-1">
+<p paraeid="{725926c7-3ddb-433e-b948-dfc3eb434b70}{227}" paraid="1136238368"><span xml:lang="EN" data-contrast="none">Basic Data Types in Python ( </span><a rel="noreferrer noopener" target="_blank" href="https://realpython.com/quizzes/python-data-types/" data-verified-link="true"><span data-ccp-charstyle="Hyperlink">https://realpython.com/quizzes/python-data-types/</span></a><span xml:lang="EN" data-contrast="none">)</span><span data-ccp-props="{&quot;201341983&quot;:0,&quot;335559740&quot;:276}">&nbsp;</span></p>
+</li>
+</ol>
+</div>
+<div>
+<ol style="list-style-type: decimal;" start="2" role="list">
+<li role="listitem" data-aria-level="1" data-aria-posinset="2" data-list-defn-props="{&quot;335552541&quot;:0,&quot;335559685&quot;:360,&quot;335559991&quot;:360,&quot;469769226&quot;:&quot;Arial&quot;,&quot;469769242&quot;:[65533,0],&quot;469777803&quot;:&quot;left&quot;,&quot;469777804&quot;:&quot;%1.&quot;,&quot;469777815&quot;:&quot;hybridMultilevel&quot;}" data-listid="20" data-font="Arial" data-leveltext="%1." aria-setsize="-1">
+<p paraeid="{725926c7-3ddb-433e-b948-dfc3eb434b70}{238}" paraid="1658627116"><span xml:lang="EN" data-contrast="none">How to Run Your Python Scripts (</span><a rel="noreferrer noopener" target="_blank" href="https://realpython.com/quizzes/run-python-scripts/" data-verified-link="true"><span data-ccp-charstyle="Hyperlink">https://realpython.com/quizzes/run-python-scripts/</span></a><span xml:lang="EN" data-contrast="none">)</span><span data-ccp-props="{&quot;201341983&quot;:0,&quot;335559740&quot;:276}">&nbsp;</span></p>
+</li>
+</ol>
+</div>
+<div>
+<ol style="list-style-type: decimal;" start="3" role="list">
+<li role="listitem" data-aria-level="1" data-aria-posinset="3" data-list-defn-props="{&quot;335552541&quot;:0,&quot;335559685&quot;:360,&quot;335559991&quot;:360,&quot;469769226&quot;:&quot;Arial&quot;,&quot;469769242&quot;:[65533,0],&quot;469777803&quot;:&quot;left&quot;,&quot;469777804&quot;:&quot;%1.&quot;,&quot;469777815&quot;:&quot;hybridMultilevel&quot;}" data-listid="20" data-font="Arial" data-leveltext="%1." aria-setsize="-1">
+<p paraeid="{725926c7-3ddb-433e-b948-dfc3eb434b70}{249}" paraid="1611277322"><span xml:lang="EN" data-contrast="none">Python Basics: Code Your First Python Program - </span><a rel="noreferrer noopener" target="_blank" href="https://realpython.com/quizzes/python-basics-first-program/" data-verified-link="true"><span data-ccp-charstyle="Hyperlink">https://realpython.com/quizzes/python-basics-first-program/</span></a><span xml:lang="EN" data-contrast="none"></span><span data-ccp-props="{&quot;201341983&quot;:0,&quot;335559740&quot;:276}">&nbsp;</span></p>
+</li>
+</ol>
+</div>
+<div>
+<ol style="list-style-type: decimal;" start="4" role="list">
+<li role="listitem" data-aria-level="1" data-aria-posinset="4" data-list-defn-props="{&quot;335552541&quot;:0,&quot;335559685&quot;:360,&quot;335559991&quot;:360,&quot;469769226&quot;:&quot;Arial&quot;,&quot;469769242&quot;:[65533,0],&quot;469777803&quot;:&quot;left&quot;,&quot;469777804&quot;:&quot;%1.&quot;,&quot;469777815&quot;:&quot;hybridMultilevel&quot;}" data-listid="20" data-font="Arial" data-leveltext="%1." aria-setsize="-1">
+<p paraeid="{d66e2d26-351a-44fc-91f1-90da1ec35b5e}{3}" paraid="1012026976"><span xml:lang="EN" data-contrast="none">Python Basics: Conditional Logic and Control Flow (</span><a rel="noreferrer noopener" target="_blank" href="https://realpython.com/quizzes/python-basics-conditional-logic-and-control-flow/" data-verified-link="true"><span data-ccp-charstyle="Hyperlink">https://realpython.com/quizzes/python-basics-conditional-logic-and-control-flow/</span></a><span xml:lang="EN" data-contrast="none">)</span><span data-ccp-props="{&quot;201341983&quot;:0,&quot;335559740&quot;:276}">&nbsp;</span></p>
+</li>
+</ol>
+</div>
+</div>
+<div>
+<div>
+<ol style="list-style-type: decimal;" start="5" role="list">
+<li role="listitem" data-aria-level="1" data-aria-posinset="5" data-list-defn-props="{&quot;335552541&quot;:0,&quot;335559685&quot;:360,&quot;335559991&quot;:360,&quot;469769226&quot;:&quot;Arial&quot;,&quot;469769242&quot;:[65533,0],&quot;469777803&quot;:&quot;left&quot;,&quot;469777804&quot;:&quot;%1.&quot;,&quot;469777815&quot;:&quot;hybridMultilevel&quot;}" data-listid="20" data-font="Arial" data-leveltext="%1." aria-setsize="-1">
+<p paraeid="{d66e2d26-351a-44fc-91f1-90da1ec35b5e}{14}" paraid="720211893"><span xml:lang="EN" data-contrast="none">Python Basics: Dictionaries - </span><a rel="noreferrer noopener" target="_blank" href="https://realpython.com/quizzes/python-basics-dictionaries/" data-verified-link="true"><span data-ccp-charstyle="Hyperlink">https://realpython.com/qui</span><span data-ccp-charstyle="Hyperlink">zzes/python-basics-dictionaries/</span></a><span xml:lang="EN-US" data-contrast="none">&nbsp;</span><span data-ccp-props="{&quot;201341983&quot;:0,&quot;335559740&quot;:276}">&nbsp;</span></p>
+</li>
+</ol>
+</div>
+<div>
+<ol style="list-style-type: decimal;" start="6" role="list">
+<li role="listitem" data-aria-level="1" data-aria-posinset="6" data-list-defn-props="{&quot;335552541&quot;:0,&quot;335559685&quot;:360,&quot;335559991&quot;:360,&quot;469769226&quot;:&quot;Arial&quot;,&quot;469769242&quot;:[65533,0],&quot;469777803&quot;:&quot;left&quot;,&quot;469777804&quot;:&quot;%1.&quot;,&quot;469777815&quot;:&quot;hybridMultilevel&quot;}" data-listid="20" data-font="Arial" data-leveltext="%1." aria-setsize="-1">
+<p paraeid="{d66e2d26-351a-44fc-91f1-90da1ec35b5e}{27}" paraid="2139238701"><span xml:lang="EN" data-contrast="none">Python Basics: Functions and Loops - </span><a rel="noreferrer noopener" target="_blank" href="https://realpython.com/quizzes/python-basics-functions-and-loops/" data-verified-link="true"><span data-ccp-charstyle="Hyperlink">https://realpython.com/quizzes/python-basics-functions-and-loops/</span></a><span xml:lang="EN" data-contrast="none"></span><span data-ccp-props="{&quot;201341983&quot;:0,&quot;335559740&quot;:276}">&nbsp;</span></p>
+</li>
+</ol>
+</div>
+<div>
+<ol style="list-style-type: decimal;" start="7" role="list">
+<li role="listitem" data-aria-level="1" data-aria-posinset="7" data-list-defn-props="{&quot;335552541&quot;:0,&quot;335559685&quot;:360,&quot;335559991&quot;:360,&quot;469769226&quot;:&quot;Arial&quot;,&quot;469769242&quot;:[65533,0],&quot;469777803&quot;:&quot;left&quot;,&quot;469777804&quot;:&quot;%1.&quot;,&quot;469777815&quot;:&quot;hybridMultilevel&quot;}" data-listid="20" data-font="Arial" data-leveltext="%1." aria-setsize="-1">
+<p paraeid="{d66e2d26-351a-44fc-91f1-90da1ec35b5e}{36}" paraid="1576193726"><span xml:lang="EN" data-contrast="none">Python Basics: Numbers and Math - </span><a rel="noreferrer noopener" target="_blank" href="https://realpython.com/quizzes/python-basics-numbers-and-math/" data-verified-link="true"><span data-ccp-charstyle="Hyperlink">https://realpython.com/quizzes/python-basics-numbers-and-math/</span></a><span xml:lang="EN" data-contrast="none"></span><span data-ccp-props="{&quot;201341983&quot;:0,&quot;335559740&quot;:276}">&nbsp;</span></p>
+</li>
+</ol>
+</div>
+<div>
+<ol style="list-style-type: decimal;" start="8" role="list">
+<li role="listitem" data-aria-level="1" data-aria-posinset="8" data-list-defn-props="{&quot;335552541&quot;:0,&quot;335559685&quot;:360,&quot;335559991&quot;:360,&quot;469769226&quot;:&quot;Arial&quot;,&quot;469769242&quot;:[65533,0],&quot;469777803&quot;:&quot;left&quot;,&quot;469777804&quot;:&quot;%1.&quot;,&quot;469777815&quot;:&quot;hybridMultilevel&quot;}" data-listid="20" data-font="Arial" data-leveltext="%1." aria-setsize="-1">
+<p paraeid="{d66e2d26-351a-44fc-91f1-90da1ec35b5e}{45}" paraid="1635157179"><span xml:lang="EN" data-contrast="none">Python Basics: Scopes - </span><a rel="noreferrer noopener" target="_blank" href="https://realpython.com/quizzes/python-basics-scopes/" data-verified-link="true"><span data-ccp-charstyle="Hyperlink">https://realpython.com/quizzes/python-basics-scopes/</span></a><span xml:lang="EN" data-contrast="none"></span><span data-ccp-props="{&quot;201341983&quot;:0,&quot;335559740&quot;:276}">&nbsp;</span></p>
+</li>
+</ol>
+</div>
+<div>
+<ol style="list-style-type: decimal;" start="9" role="list">
+<li role="listitem" data-aria-level="1" data-aria-posinset="9" data-list-defn-props="{&quot;335552541&quot;:0,&quot;335559685&quot;:360,&quot;335559991&quot;:360,&quot;469769226&quot;:&quot;Arial&quot;,&quot;469769242&quot;:[65533,0],&quot;469777803&quot;:&quot;left&quot;,&quot;469777804&quot;:&quot;%1.&quot;,&quot;469777815&quot;:&quot;hybridMultilevel&quot;}" data-listid="20" data-font="Arial" data-leveltext="%1." aria-setsize="-1">
+<p paraeid="{d66e2d26-351a-44fc-91f1-90da1ec35b5e}{54}" paraid="878016031"><span xml:lang="EN" data-contrast="none">Python Basics: Strings and String Methods - </span><a rel="noreferrer noopener" target="_blank" href="https://realpython.com/quizzes/python-basics-strings-and-string-methods/" data-verified-link="true"><span data-ccp-charstyle="Hyperlink">https://realpython.com/quizzes/python-basics-strings-and-string-methods/</span></a><span xml:lang="EN" data-contrast="none"></span><span data-ccp-props="{&quot;201341983&quot;:0,&quot;335559740&quot;:276}">&nbsp;</span></p>
+</li>
+</ol>
+</div>
+<div>
+<ol style="list-style-type: decimal;" start="10" role="list">
+<li role="listitem" data-aria-level="1" data-aria-posinset="10" data-list-defn-props="{&quot;335552541&quot;:0,&quot;335559685&quot;:360,&quot;335559991&quot;:360,&quot;469769226&quot;:&quot;Arial&quot;,&quot;469769242&quot;:[65533,0],&quot;469777803&quot;:&quot;left&quot;,&quot;469777804&quot;:&quot;%1.&quot;,&quot;469777815&quot;:&quot;hybridMultilevel&quot;}" data-listid="20" data-font="Arial" data-leveltext="%1." aria-setsize="-1">
+<p paraeid="{d66e2d26-351a-44fc-91f1-90da1ec35b5e}{63}" paraid="2146554737"><span xml:lang="EN" data-contrast="none">Python Basics: Python Lists and Tuples - </span><a rel="noreferrer noopener" target="_blank" href="https://realpython.com/quizzes/python-lists-tuples/" data-verified-link="true"><span data-ccp-charstyle="Hyperlink">https://realpython.com/quizzes/python-lists-tuples/</span></a><span xml:lang="EN" data-contrast="none"></span><span data-ccp-props="{&quot;201341983&quot;:0,&quot;335559740&quot;:276}">&nbsp;</span></p>
+</li>
+</ol>
+</div>
+<div>
+<ol style="list-style-type: decimal;" start="11" role="list">
+<li role="listitem" data-aria-level="1" data-aria-posinset="11" data-list-defn-props="{&quot;335552541&quot;:0,&quot;335559685&quot;:360,&quot;335559991&quot;:360,&quot;469769226&quot;:&quot;Arial&quot;,&quot;469769242&quot;:[65533,0],&quot;469777803&quot;:&quot;left&quot;,&quot;469777804&quot;:&quot;%1.&quot;,&quot;469777815&quot;:&quot;hybridMultilevel&quot;}" data-listid="20" data-font="Arial" data-leveltext="%1." aria-setsize="-1">
+<p paraeid="{d66e2d26-351a-44fc-91f1-90da1ec35b5e}{72}" paraid="518631228"><span xml:lang="EN" data-contrast="none">Python Operators and Expressions - </span><a rel="noreferrer noopener" target="_blank" href="https://realpython.com/quizzes/python-operators-expressions/" data-verified-link="true"><span data-ccp-charstyle="Hyperlink">https://realpython.com/quizzes/python-operators-expressions/</span></a><span xml:lang="EN" data-contrast="none"></span><span data-ccp-props="{&quot;201341983&quot;:0,&quot;335559740&quot;:276}">&nbsp;</span></p>
+</li>
+</ol>
+</div>
+<div>
+<ol style="list-style-type: decimal;" start="12" role="list">
+<li role="listitem" data-aria-level="1" data-aria-posinset="12" data-list-defn-props="{&quot;335552541&quot;:0,&quot;335559685&quot;:360,&quot;335559991&quot;:360,&quot;469769226&quot;:&quot;Arial&quot;,&quot;469769242&quot;:[65533,0],&quot;469777803&quot;:&quot;left&quot;,&quot;469777804&quot;:&quot;%1.&quot;,&quot;469777815&quot;:&quot;hybridMultilevel&quot;}" data-listid="20" data-font="Arial" data-leveltext="%1." aria-setsize="-1">
+<p paraeid="{d66e2d26-351a-44fc-91f1-90da1ec35b5e}{81}" paraid="1960523013"><span xml:lang="EN" data-contrast="none">Python f-strings: </span><a rel="noreferrer noopener" target="_blank" href="https://realpython.com/quizzes/f-strings/" data-verified-link="true"><span data-ccp-charstyle="Hyperlink">https://realpython.com/quizzes/f-strings/</span></a><span xml:lang="EN" data-contrast="none"></span><span data-ccp-props="{&quot;201341983&quot;:0,&quot;335559740&quot;:276}">&nbsp;</span></p>
+</li>
+</ol>
+</div>
+<div>
+<ol style="list-style-type: decimal;" start="13" role="list">
+<li role="listitem" data-aria-level="1" data-aria-posinset="13" data-list-defn-props="{&quot;335552541&quot;:0,&quot;335559685&quot;:360,&quot;335559991&quot;:360,&quot;469769226&quot;:&quot;Arial&quot;,&quot;469769242&quot;:[65533,0],&quot;469777803&quot;:&quot;left&quot;,&quot;469777804&quot;:&quot;%1.&quot;,&quot;469777815&quot;:&quot;hybridMultilevel&quot;}" data-listid="20" data-font="Arial" data-leveltext="%1." aria-setsize="-1">
+<p paraeid="{d66e2d26-351a-44fc-91f1-90da1ec35b5e}{98}" paraid="405930704"><span xml:lang="EN" data-contrast="none">HTTP Requests with "requests" Library - </span><a rel="noreferrer noopener" target="_blank" href="https://realpython.com/quizzes/python-requests/" data-verified-link="true"><span data-ccp-charstyle="Hyperlink">https://realpython.com/quizzes/python-requests/</span></a><span xml:lang="EN" data-contrast="none"></span><span data-ccp-props="{&quot;201341983&quot;:0,&quot;335559740&quot;:276}">&nbsp;</span></p>
+</li>
+</ol>
+</div>
+<div>
+<p paraeid="{d66e2d26-351a-44fc-91f1-90da1ec35b5e}{107}" paraid="629220905"><span xml:lang="EN" data-contrast="none"></span><span data-ccp-props="{&quot;201341983&quot;:0,&quot;335559685&quot;:450,&quot;335559740&quot;:276}">&nbsp;</span></p>
+</div>
+<div>
+<h2 paraeid="{d66e2d26-351a-44fc-91f1-90da1ec35b5e}{111}" paraid="327879938"><span xml:lang="EN" data-contrast="none">Deliverables</span><span data-ccp-props="{&quot;201341983&quot;:0,&quot;335559685&quot;:0,&quot;335559740&quot;:276}">&nbsp;</span></h2>
+</div>
+<div><hr>
+<p paraeid="{d66e2d26-351a-44fc-91f1-90da1ec35b5e}{117}" paraid="1328877140"><span xml:lang="EN" data-contrast="none"></span><span data-ccp-props="{&quot;201341983&quot;:0,&quot;335559685&quot;:0,&quot;335559740&quot;:276}">&nbsp;</span><span xml:lang="EN-US" data-contrast="auto">Note: See</span><span xml:lang="EN-US" data-contrast="auto"> </span><a rel="noreferrer noopener" target="_blank" href="https://github.com/rambasnet/course-container" data-verified-link="true"><span data-ccp-charstyle="Hyperlink">https://github.com/rambasnet/course-container</span></a><span xml:lang="EN-US" data-contrast="auto"> </span><span xml:lang="EN-US" data-contrast="auto">for important GIT commands, or use ChatGPT, Google, etc.</span><span data-ccp-props="{&quot;201341983&quot;:0,&quot;335559685&quot;:0,&quot;335559740&quot;:276}">&nbsp;</span></p>
+</div>
+<div>
+<ol>
+<li><span xml:lang="EN-US" data-contrast="none">Create&nbsp;</span><span xml:lang="EN-US" data-contrast="none">issue(s)</span><span xml:lang="EN-US" data-contrast="none"> for this assignment on your remote repo at </span><a rel="noreferrer noopener" target="_blank" href="https://github.com/basnet-courses" data-verified-link="true"><span xml:lang="EN-US" data-contrast="none"><span data-ccp-charstyle="Hyperlink">https://</span><span data-ccp-charstyle="Hyperlink">github.com/basnet-courses</span></span></a><span xml:lang="EN-US" data-contrast="none"> using a list of requirements with checkboxes required to solve an assignment - see </span><span data-ccp-charstyle="Hyperlink"><a href="https://github.com/features/issues" data-verified-link="true">https://github.com/features/issues</a></span><span xml:lang="EN-US" data-contrast="none"></span><span data-ccp-props="{&quot;201341983&quot;:0,&quot;335559740&quot;:276}"> </span></li>
+<li><span xml:lang="EN-US" data-contrast="none">Create and check out a branch called </span><strong><span xml:lang="EN-US" data-contrast="none">assignment/0/issue/#</span></strong><span xml:lang="EN-US" data-contrast="none"> (</span><span xml:lang="EN" data-contrast="none">each branch must refer to the issue # on GitHub, where # is the actual issue number GitHub provides. You can have multiple issues for the same assignment).</span></li>
+<li><span xml:lang="EN-US" data-contrast="none">Make sure to <strong>push and keep</strong> </span><span xml:lang="EN-US" data-contrast="none">(do NOT delete) your branches to the remote for all the assignments.</span><span data-ccp-props="{&quot;201341983&quot;:0,&quot;335559740&quot;:276}"></span></li>
+<li><span xml:lang="EN-US" data-contrast="none">Create an assignment folder called <strong>assignments/</strong></span><strong><span xml:lang="EN-US" data-contrast="none">A0-review</span></strong><span xml:lang="EN-US" data-contrast="none"> for this assignment. Save all the related files for this assignment in the folder.</span><span data-ccp-props="{&quot;201341983&quot;:0,&quot;335559740&quot;:276}"> </span></li>
+<li><span xml:lang="EN" data-contrast="none"><strong>Add/Upload</strong> all your screenshots (max two for each quiz) to the assignment folder.</span></li>
+<li><span xml:lang="EN-US" data-contrast="none">Create screenshots of <strong>Docker Terminal</strong> and add them into the assignment folder.</span><span data-ccp-props="{&quot;201341983&quot;:0,&quot;335559740&quot;:276}"> </span></li>
+<li><span xml:lang="EN" data-contrast="none">Update the <strong>README.md</strong>; follow this example of a demo student: </span><a rel="noreferrer noopener" target="_blank" href="https://github.com/rambasnet/csci000-astudent" data-verified-link="true"><span data-ccp-charstyle="Hyperlink">https://github.com/rambasnet/csci000-astudent</span></a><span xml:lang="EN" data-contrast="none"> using Markdown code syntax provided here: </span><span data-ccp-charstyle="Hyperlink"><a href="https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet" data-verified-link="true">https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet</a></span><span xml:lang="EN" data-contrast="none">&nbsp;</span><span data-ccp-props="{&quot;201341983&quot;:0,&quot;335559740&quot;:276}"> </span></li>
+<li><strong><span xml:lang="EN-US" data-contrast="none">Merge</span></strong><span xml:lang="EN-US" data-contrast="none"> your assignment branch to the main branch and push it to the remote. Ensure <strong>CI-CD</strong> passes!</span><span data-ccp-props="{&quot;201341983&quot;:0,&quot;335559740&quot;:276}"></span></li>
+<li><span xml:lang="EN" data-contrast="none">Create and push a <strong>tag</strong> called&nbsp;</span><strong><span xml:lang="EN" data-contrast="none">assignment-0</span></strong><span xml:lang="EN" data-contrast="none"> to GitHub. Create a <strong>release</strong> called assignment-0 from the tag.</span><span data-ccp-props="{&quot;201341983&quot;:0,&quot;335559740&quot;:276}"></span></li>
+<li><span xml:lang="EN-US" data-contrast="none">Ensure that you add, commit, and push your local changes to the remote GitHub repository. Always double-check to make sure the remote is up to date</span><span xml:lang="EN-US" data-contrast="none">.</span><span data-ccp-props="{&quot;201341983&quot;:0,&quot;335559740&quot;:276}"> </span></li>
+<li><span xml:lang="EN-US" data-contrast="none">Check the requirement list on the issue and <strong>close</strong> it when the checklist is completed.</span><span data-ccp-props="{&quot;201341983&quot;:0,&quot;335559740&quot;:276}">&nbsp;</span></li>
+</ol>
+</div>
+</div>
+<div>
+<div>
+<p paraeid="{3583a3ff-184d-4585-a520-7f6aee6247aa}{102}" paraid="1209489617"><span xml:lang="EN" data-contrast="auto"></span><span data-ccp-props="{&quot;335559685&quot;:720}">&nbsp;</span></p>
+</div>
+</div></body></html>
