@@ -45,8 +45,15 @@ make run-coverage # pytest with coverage report
 
 `make all` runs in CI on every push and pull request to `main`, and the pre-push hook runs it locally before anything lands on `main`.
 
-## Branching
+## Merging
+In this exact moment, we have to activate a virtual environment to get the CI/CD checks to pass.
+```bash
+source .venv/bin/activate
+git push origin main
+```
 
+
+## Branching
 The pre-commit hook blocks commits directly on `main`. Branch names must match:
 
 ```
