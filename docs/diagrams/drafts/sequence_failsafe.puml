@@ -1,0 +1,30 @@
+@startuml sequence_failsafe
+' DRAFT - Process view. Radio drops mid-drive.
+title Link drops, dead-man coasts the tank (draft)
+participant "Sender" as Sender
+participant "SimTank" as App
+participant "DeadManTimer" as DM
+participant "Tank" as Tank
+participant "Clock" as Clock
+
+Sender -> App : "t 50 50" (last packet)
+App -> DM : feed(LINK)
+App -> Tank : drive(50, 50)
+Sender -[#red]x App : (link silent)
+
+loop each tick
+  App -> DM : expired()?
+  DM -> Clock : now_ms()
+  alt < 300ms since last command
+    DM --> App : false
+  else >= 300ms and tank moving and not E-stopped
+    DM --> App : true
+    App -> Tank : coast()
+    App -> App : log "failsafe -- no command, coasting"
+  end
+end
+note over App, Clock
+  In tests a FakeClock is advanced by hand,
+  so this scenario runs instantly and deterministically.
+end note
+@enduml
