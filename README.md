@@ -46,7 +46,7 @@ make run-coverage # pytest with coverage report
 `make all` runs in CI on every push and pull request to `main`, and the pre-push hook runs it locally before anything lands on `main`.
 
 ## Merging
-In this exact moment, we have to activate a virtual environment to get the CI/CD checks to pass.
+CI/CD can only be pushed from a container.
 ```bash
 source .venv/bin/activate
 git push origin main
