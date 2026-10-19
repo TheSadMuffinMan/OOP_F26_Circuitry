@@ -1,0 +1,44 @@
+@startuml scenarios
+' Scenarios (+1) - Use case diagram.
+' Each use case is also one scenario test in tests/scenarios/.
+title Scenarios - Use Case Diagram
+left to right direction
+
+actor Operator
+actor "Developer / CI" as Dev
+actor Time
+
+rectangle "Tank Simulator" {
+  usecase "UC1 Drive / spin in place\n(t, l, r, <n>)" as UC1
+  usecase "UC2 Brake or coast\n(b, c)" as UC2
+  usecase "UC3 Engage / clear E-stop\n(x)" as UC3
+  usecase "UC4 Read pack voltage\n(v)" as UC4
+  usecase "UC5 Tune deadband\n(d <n>)" as UC5
+  usecase "UC6 View telemetry" as UC6
+  usecase "UC7 Failsafe coast\non link loss" as UC7
+  usecase "UC8 Get help\n(?)" as UC8
+  usecase "Reject command\nwhile E-stopped" as UC3a
+  usecase "Run scenario tests\nwithout network" as UC9
+}
+
+Operator --> UC1
+Operator --> UC2
+Operator --> UC3
+Operator --> UC4
+Operator --> UC5
+Operator --> UC6
+Operator --> UC8
+Time --> UC7
+
+UC1 <.. UC3a : <<extend>>
+UC2 <.. UC3a : <<extend>>
+UC5 <.. UC3a : <<extend>>
+
+Dev --> UC9
+
+note right of UC9
+  tests/scenarios/test_uc1_drive.py ... test_uc8_help.py
+  Each test wires ConsoleApp and TankApp together
+  with LoopbackLink and drives time with FakeClock.
+end note
+@enduml
