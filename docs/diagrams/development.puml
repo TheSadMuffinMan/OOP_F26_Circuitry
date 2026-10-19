@@ -1,0 +1,47 @@
+@startuml development
+' Development view - Package diagram.
+title Development View - Package Diagram
+
+package "src/circuitry" {
+  package "apps" as apps {
+    [console.py\n(python -m circuitry.console)] as console
+    [sim.py\n(python -m circuitry.sim)] as sim
+  }
+  package "protocol" as protocol
+  package "tank" as tank
+  package "components" as components
+  package "link" as link
+  package "clock" as clock
+}
+
+package "tests" as tests {
+  package "unit" as unit
+  package "scenarios" as scenarios
+}
+
+package "raw-reference\n(read-only C++)" as raw
+
+apps ..> link
+apps ..> clock
+apps ..> protocol
+sim ..> tank
+protocol ..> tank : commands act on
+tank ..> components
+tank ..> clock : dead-man
+
+unit ..> components
+unit ..> protocol
+scenarios ..> apps : LoopbackLink + FakeClock
+raw .. components : modeled after
+
+note right of protocol
+  Shared by both programs: the console
+  builds command lines and reads telemetry,
+  the sim parses commands and builds telemetry.
+end note
+note bottom of scenarios
+  One test file per use case in the
+  Scenarios view. Runs in CI with no
+  sockets and no real time.
+end note
+@enduml

@@ -1,0 +1,181 @@
+@startuml logical
+' Logical view - Class diagram.
+' Two programs share one codebase: the operator console (Terminal 1)
+' and the tank simulator (Terminal 2). They talk over UDP.
+title Logical View - Class Diagram
+skinparam classAttributeIconSize 0
+hide empty members
+
+package "apps" {
+  abstract class TerminalApp {
+    #link : Link
+    #clock : Clock
+    #running : bool
+    +run()
+    +stop()
+    +{abstract} tick()
+  }
+  class ConsoleApp extends TerminalApp {
+    -last_drive : str
+    -repeat_hz = 50
+    +tick()
+    +handle_input(line : str)
+    +show(frame : TelemetryFrame)
+  }
+  class TankApp extends TerminalApp {
+    -telemetry_hz = 5
+    +tick()
+    +handle_packet(line : str) : str
+  }
+}
+
+package "link" {
+  abstract class Link {
+    +{abstract} send(line : str)
+    +{abstract} poll() : list[str]
+  }
+  class UdpLink extends Link {
+    -port = 4210
+    -peer : address
+    +send(line : str)
+    +poll() : list[str]
+  }
+  class LoopbackLink extends Link {
+    -inbox : list[str]
+    +send(line : str)
+    +poll() : list[str]
+    +connect(other : LoopbackLink)
+  }
+}
+
+package "clock" {
+  abstract class Clock {
+    +{abstract} now_ms() : int
+  }
+  class SystemClock extends Clock
+  class FakeClock extends Clock {
+    +advance(ms : int)
+  }
+}
+
+package "protocol" {
+  class CommandParser {
+    +parse(line : str) : Command
+  }
+  abstract class Command {
+    +allowed_while_estopped() : bool
+    +{abstract} execute(tank : Tank) : str
+  }
+  class TankSteer extends Command
+  class SingleTrack extends Command
+  class BothTracks extends Command
+  class Brake extends Command
+  class Coast extends Command
+  class SetDeadband extends Command
+  class ReadVoltage extends Command
+  class ToggleEStop extends Command
+  class Help extends Command
+  class Unknown extends Command
+
+  class TelemetryFrame <<dataclass>> {
+    left : int
+    right : int
+    pack_mv : int
+    estop : bool
+    uptime_s : int
+    +to_line() : str
+    +{static} from_line(s : str) : TelemetryFrame
+  }
+}
+
+package "tank" {
+  class Tank {
+    -left_invert : bool
+    -right_invert : bool
+    -estopped : bool
+    +drive(left : int, right : int)
+    +brake()
+    +coast()
+    +is_moving() : bool
+    +toggle_estop()
+    +is_estopped() : bool
+    +snapshot() : TelemetryFrame
+  }
+  class DeadManTimer {
+    -timeout_ms = 300
+    +feed()
+    +expired() : bool
+  }
+}
+
+package "components" {
+  abstract class MotorDriver {
+    #speed_pct : int
+    +{abstract} speed(pct : int)
+    +{abstract} brake()
+    +coast()
+    +current_speed() : int
+  }
+  class DRV8833Channel extends MotorDriver {
+    -deadband_pct = 70
+    +speed(pct : int)
+    +brake()
+    +set_deadband(pct : int)
+  }
+  class HBridgeChannel extends MotorDriver {
+    -direction : bool
+    +speed(pct : int)
+    +brake()
+  }
+  class StandbyLine {
+    -awake : bool
+    +set(awake : bool)
+    +is_awake() : bool
+  }
+  class PackSensor {
+    -pack_mv : int
+    +read_mv() : int
+    +drain(ms : int)
+  }
+}
+
+' --- relationships ---
+TerminalApp o-- Link
+TerminalApp o-- Clock
+
+ConsoleApp ..> TelemetryFrame : parses + displays
+
+TankApp *-- Tank
+TankApp *-- DeadManTimer
+TankApp *-- CommandParser
+TankApp ..> TelemetryFrame : sends at 5Hz
+
+CommandParser ..> Command : creates
+Command ..> Tank : acts on
+
+Tank *-- "2" MotorDriver : left, right
+Tank *-- PackSensor
+Tank *-- StandbyLine
+DRV8833Channel --> StandbyLine : shared
+DeadManTimer --> Clock
+
+note top of TerminalApp
+  Terminal 1 runs ConsoleApp (operator input).
+  Terminal 2 runs TankApp (tank response).
+  Same base loop, different tick().
+end note
+note right of LoopbackLink
+  Test double: two apps in one process,
+  no sockets. UdpLink is the real thing.
+end note
+note bottom of HBridgeChannel
+  Modeled after motor.h (PWM + direction).
+  DRV8833Channel is drv8833.h (IN/IN + deadband).
+  Tank only sees MotorDriver.
+end note
+note bottom of Command
+  The f command (find deadband) is left out. It blocks
+  for ~36s and the firmware refuses it over
+  the link anyway.
+end note
+@enduml

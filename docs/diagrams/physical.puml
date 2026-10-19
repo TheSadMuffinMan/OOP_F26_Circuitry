@@ -1,0 +1,38 @@
+@startuml physical
+' Physical view - Deployment diagram.
+title Physical View - Deployment Diagram
+
+node "Laptop A (operator)" as laptopA {
+  node "Python 3.12" as pyA {
+    artifact "circuitry.console\n(ConsoleApp)" as console
+  }
+}
+
+node "Laptop B (tank)" as laptopB {
+  node "Python 3.12" as pyB {
+    artifact "circuitry.sim\n(TankApp)" as sim
+  }
+}
+
+cloud "Wi-Fi LAN\nor laptop B hotspot" as net
+
+console -- net : UDP commands, 50Hz
+net -- sim : UDP :4210
+sim ..> console : UDP telemetry, 5Hz\n(to learned peer address)
+
+node "GitHub Actions\n(Docker dev container)" as ci {
+  artifact "pytest\n(LoopbackLink + FakeClock)" as tests
+}
+
+node "Controller Pico W\n(joysticks + OLED,\nfirmware unchanged)" as ctrl #lightgrey
+ctrl ..> net : OPTIONAL: same protocol
+
+note bottom of laptopA
+  Single-machine mode: run both programs
+  on one laptop in two terminals with
+  the peer set to 127.0.0.1. Nothing else changes.
+end note
+note bottom of ci
+  No network, no hardware.
+end note
+@enduml

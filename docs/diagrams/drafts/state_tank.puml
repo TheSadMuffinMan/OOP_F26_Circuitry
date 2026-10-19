@@ -1,0 +1,18 @@
+@startuml state_tank
+' DRAFT - Logical view. Tank safety states.
+title Tank states (draft)
+[*] --> Stopped : boot (STBY high, coasting)
+
+state Stopped
+state Driving
+state EStopped : STBY low, outputs off\nonly 'x' and '?' accepted
+
+Stopped --> Driving : drive cmd (non-zero)
+Driving --> Driving : drive cmd
+Driving --> Stopped : 'b' brake / 'c' coast / speed 0
+Driving --> Stopped : dead-man expired\n[300ms link / 2000ms serial]\n/ coast()
+Stopped --> EStopped : 'x'
+Driving --> EStopped : 'x' / coast(), STBY low
+EStopped --> Stopped : 'x' / STBY high, coast()
+EStopped --> EStopped : any other cmd / "E-STOPPED -- send x to clear"
+@enduml

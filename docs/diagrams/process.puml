@@ -1,0 +1,62 @@
+@startuml process
+' Process view - Sequence diagram.
+' Two processes, one per terminal, connected by UDP.
+title Process View - Command, Response, Telemetry, Failsafe
+autonumber
+
+actor Operator
+box "Terminal 1 (ConsoleApp process)" #EEF4FF
+  participant ConsoleApp as Console
+  participant "UdpLink" as LinkA
+end box
+box "Terminal 2 (TankApp process)" #FFF4EE
+  participant "UdpLink" as LinkB
+  participant TankApp as App
+  participant DeadManTimer as DM
+  participant CommandParser as Parser
+  participant Command as Cmd
+  participant Tank
+end box
+
+== Drive ==
+Operator -> Console : types "t 60 -60"
+Console -> Console : last_drive = "t 60 -60"
+loop every 20ms (50Hz) until operator sends b / c / 0
+  Console -> LinkA : send(last_drive)
+  LinkA ->> LinkB : UDP :4210
+end
+
+App -> LinkB : poll()
+LinkB --> App : ["t 60 -60"]
+note right of LinkB : first packet: learn peer\naddress for replies
+App -> DM : feed()
+App -> Parser : parse("t 60 -60")
+Parser --> App : TankSteer(60, -60)
+App -> Cmd : execute(tank)
+Cmd -> Tank : drive(60, -60)
+Cmd --> App : "L=60% R=-60%"
+App -> App : print response (Terminal 2)
+
+== Telemetry (every 200ms, 5Hz) ==
+App -> Tank : snapshot()
+Tank --> App : TelemetryFrame
+App -> LinkB : send("s 60 -60 7890 0 42")
+LinkB ->> LinkA : UDP
+Console -> LinkA : poll()
+LinkA --> Console : ["s 60 -60 7890 0 42"]
+Console -> Operator : show status line (Terminal 1)
+note over App, DM : Sending telemetry never feeds the dead-man timer.
+
+== Link drops ==
+LinkA -[#red]x LinkB : (no packets)
+loop each tick
+  App -> DM : expired()?
+  alt < 300ms since last command
+    DM --> App : false
+  else >= 300ms, tank moving, not E-stopped
+    DM --> App : true
+    App -> Tank : coast()
+    App -> App : print "failsafe -- no command, coasting"
+  end
+end
+@enduml
