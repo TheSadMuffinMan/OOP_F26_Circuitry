@@ -9,7 +9,21 @@
 
 ## Project
 
-Object-oriented models of the microcontroller hardware from a personal electronics repo: motors, H-bridge drivers, lasers, and controllers that currently exist as flat Arduino sketches.
+A terminal (TUI) tank simulator written in Python. You drive a two-track tank around the terminal with the keyboard while the screen shows its track speeds, battery, and position. Everything runs in one process on one machine, with no networking.
+
+The design is loosely based on the Arduino tank firmware in `raw-reference/`, but none of that code is ported directly. See `docs/design.md` for the classes and `docs/diagrams/` for the 4+1 UML views.
+
+### Planned controls
+
+| Key | Action |
+| :--- | :--- |
+| `W` / `S` | Drive forward / backward |
+| `A` / `D` | Spin left / right |
+| `Space` | Brake |
+| `X` | E-stop on / off |
+| `Q` | Quit |
+
+If no key is pressed for a short time, the tank coasts to a stop.
 
 ## Repo Layout
 
