@@ -1,3 +1,3 @@
-"""Object-oriented models of the hardware from the circuitry project."""
+"""A terminal (TUI) tank simulator."""
 
 __version__ = "0.1.0"
