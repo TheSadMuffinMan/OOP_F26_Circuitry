@@ -55,7 +55,7 @@ class DRV8833Motor extends Motor {
 }
 
 class Battery {
-  -voltage_mv : int
+  -voltage_mv : float
   +drain(load_pct : int, dt : float)
   +read_mv() : int
   +is_empty() : bool

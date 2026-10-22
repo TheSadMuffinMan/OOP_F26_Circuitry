@@ -11,7 +11,9 @@ class Tank {
 }
 
 class Battery {
-  -voltage_mv : int
+  -voltage_mv : float
+  -drain_mv_per_s : float
+  +Battery(full_mv : int = 8400, drain_mv_per_s : float = 70.0)
   +drain(load_pct : int, dt : float)
   +read_mv() : int
   +is_empty() : bool
@@ -20,7 +22,8 @@ class Battery {
 Tank *-- "1" Battery : owns >
 
 note right of Battery::voltage_mv
-  Current voltage in millivolts.
+  Current voltage in millivolts. A float so
+  tiny per-frame drops add up; read_mv() rounds.
   Starts full and only goes down.
   Never drops below 0.
 end note
