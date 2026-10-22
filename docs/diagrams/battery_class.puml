@@ -1,0 +1,63 @@
+@startuml battery
+' Battery - detail view of one class (issue #5).
+' Matches the Battery box in logical.puml, with its behavior spelled out.
+title Battery Class - Detail
+allowmixing
+skinparam classAttributeIconSize 0
+hide empty members
+
+class Tank {
+  +update(dt : float)
+}
+
+class Battery {
+  -voltage_mv : int
+  +drain(load_pct : int, dt : float)
+  +read_mv() : int
+  +is_empty() : bool
+}
+
+Tank *-- "1" Battery : owns >
+
+note right of Battery::voltage_mv
+  Current voltage in millivolts.
+  Starts full and only goes down.
+  Never drops below 0.
+end note
+
+note right of Battery::drain
+  Lowers voltage_mv based on how hard
+  the motors work (load_pct, 0-100)
+  and how long (dt, seconds).
+  More load or more time = bigger drop.
+  Clamps at 0.
+end note
+
+note right of Battery::read_mv
+  Returns voltage_mv.
+  Screen shows this as the battery level.
+end note
+
+note right of Battery::is_empty
+  True once voltage_mv reaches 0.
+  Tank uses this to stop (see issue #13).
+end note
+
+note left of Tank
+  Each frame, update(dt) calls
+  battery.drain(load_pct, dt), where
+  load_pct comes from the two motor speeds.
+end note
+
+' How the battery changes over its life.
+state "Full\nvoltage_mv = starting value" as Full
+state "Draining\n0 < voltage_mv < starting value" as Draining
+state "Empty\nvoltage_mv = 0\nis_empty() = true" as Empty
+
+Battery ..> Full : starts in
+Full --> Draining : drain(load_pct > 0, dt > 0)
+Full --> Full : drain(0, dt)
+Draining --> Draining : drain(...)
+Draining --> Empty : drain(...) would go below 0\n(clamped to 0)
+Empty --> Empty : drain(...) has no effect
+@enduml
