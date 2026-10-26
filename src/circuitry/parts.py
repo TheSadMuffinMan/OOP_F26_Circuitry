@@ -41,3 +41,16 @@ class Battery:
     def is_empty(self) -> bool:
         """True once the battery has fully drained."""
         return self._voltage_mv <= 0
+
+
+# FIXME: Filler Motor class for Tank implementation.
+class Motor:
+
+    def set_speed(self, pct: int) -> None:
+        return
+
+    def brake(self) -> None:
+        return
+
+    def coast(self) -> None:
+        return
