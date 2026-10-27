@@ -1,0 +1,102 @@
+@startuml motor
+' Motor classes - detail view (issue #6).
+' Matches the Motor boxes in logical.puml, with their behavior spelled out.
+title Motor Classes - Detail
+allowmixing
+skinparam classAttributeIconSize 0
+hide empty members
+
+class Tank {
+  +update(dt : float)
+}
+
+abstract class Motor {
+  #speed_pct : int
+  +Motor()
+  +{abstract} set_speed(pct : int)
+  +brake()
+  +coast()
+  +speed() : int
+  #{static} clamp(pct : int) : int
+}
+
+class HBridgeMotor extends Motor {
+  +set_speed(pct : int)
+}
+
+class DRV8833Motor extends Motor {
+  -deadband_pct : int
+  +DRV8833Motor(deadband_pct : int = 0)
+  +set_speed(pct : int)
+  +set_deadband(pct : int)
+  +deadband() : int
+}
+
+Tank *-- "2" Motor : left, right >
+
+note right of Motor::speed_pct
+  The speed the motor is actually running at,
+  -100 (full reverse) to 100 (full forward).
+  0 means stopped. Starts at 0.
+end note
+
+note right of Motor::clamp
+  Limits any number to -100..100.
+  Both subclasses run requests through it,
+  so set_speed(150) acts like set_speed(100).
+end note
+
+note right of Motor::brake
+  brake() and coast() both set speed_pct to 0.
+  On real hardware brake stops hard and coast
+  freewheels; the simulation treats them the same.
+end note
+
+note bottom of HBridgeMotor
+  set_speed(pct):
+  speed_pct = clamp(pct).
+  The speed asked for is the speed applied.
+  Idea from motor.h.
+end note
+
+note bottom of DRV8833Motor
+  set_speed(pct), idea from drv8833.h:
+  1. p = clamp(pct)
+  2. 0 stays 0, so a stop is a real stop.
+  3. Otherwise stretch 1..100 onto deadband..100:
+     mag = deadband + (100 - deadband) * |p| // 100
+     speed_pct = mag with the sign of p.
+
+  Example, deadband = 70:
+    set_speed(1)    -> 70
+    set_speed(40)   -> 82
+    set_speed(-40)  -> -82
+    set_speed(100)  -> 100
+    set_speed(0)    -> 0
+
+  set_deadband(pct) clamps to 0..99.
+  0 (the default) means no bump, so it
+  behaves like HBridgeMotor. Max is 99 so
+  the motor can never be stuck at full speed.
+end note
+
+note left of Tank
+  Tank only talks to Motor, so it works
+  with either subclass. Each frame, update(dt)
+  reads left.speed() and right.speed()
+  to move the tank and drain the battery.
+end note
+
+' What a single motor can be doing.
+state "Stopped\nspeed_pct = 0" as Stopped
+state "Forward\nspeed_pct > 0" as Forward
+state "Reverse\nspeed_pct < 0" as Reverse
+
+Motor ..> Stopped : starts in
+Stopped --> Forward : set_speed(pct > 0)
+Stopped --> Reverse : set_speed(pct < 0)
+Forward --> Reverse : set_speed(pct < 0)
+Reverse --> Forward : set_speed(pct > 0)
+Forward --> Stopped : set_speed(0) / brake() / coast()
+Reverse --> Stopped : set_speed(0) / brake() / coast()
+@enduml
