@@ -1,5 +1,7 @@
 """Hardware parts the tank is built from: motors and the battery."""
 
+from abc import ABC, abstractmethod
+
 # Stock ELEGOO pack is two lithium cells in series: about 8.4 V when full.
 FULL_MV = 8400
 
@@ -43,14 +45,68 @@ class Battery:
         return self._voltage_mv <= 0
 
 
-# FIXME: Filler Motor class for Tank implementation.
-class Motor:
+class Motor(ABC):
+    """One track's motor. Speed is a percentage, -100 to 100.
 
+    Subclasses decide how a requested speed turns into the applied one.
+    """
+
+    def __init__(self) -> None:
+        self._speed_pct = 0
+
+    @abstractmethod
     def set_speed(self, pct: int) -> None:
-        return
+        """Ask for a speed from -100 (full reverse) to 100 (full forward)."""
 
     def brake(self) -> None:
-        return
+        """Stop the motor. On real hardware this stops hard."""
+        self._speed_pct = 0
 
     def coast(self) -> None:
-        return
+        """Stop the motor. On real hardware this lets it freewheel."""
+        self._speed_pct = 0
+
+    def speed(self) -> int:
+        """The speed the motor is actually running at."""
+        return self._speed_pct
+
+    @staticmethod
+    def _clamp(pct: int) -> int:
+        """Limit `pct` to -100..100."""
+        return max(-100, min(100, pct))
+
+
+class HBridgeMotor(Motor):
+    """Plain motor: the speed asked for is the speed applied (motor.h)."""
+
+    def set_speed(self, pct: int) -> None:
+        self._speed_pct = self._clamp(pct)
+
+
+class DRV8833Motor(Motor):
+    """Motor with a deadband, so small speeds still move it (drv8833.h).
+
+    Speeds 1..100 are stretched onto deadband..100. 0 stays 0.
+    """
+
+    def __init__(self, deadband_pct: int = 0) -> None:
+        super().__init__()
+        self._deadband_pct = 0
+        self.set_deadband(deadband_pct)
+
+    def set_deadband(self, pct: int) -> None:
+        """Set the deadband, limited to 0..99. 0 means no bump."""
+        self._deadband_pct = max(0, min(99, pct))
+
+    def deadband(self) -> int:
+        """The current deadband percentage."""
+        return self._deadband_pct
+
+    def set_speed(self, pct: int) -> None:
+        pct = self._clamp(pct)
+        if pct == 0:
+            self._speed_pct = 0
+            return
+        db = self._deadband_pct
+        mag = db + (100 - db) * abs(pct) // 100
+        self._speed_pct = mag if pct > 0 else -mag

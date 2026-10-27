@@ -42,6 +42,7 @@ abstract class Motor {
   +brake()
   +coast()
   +speed() : int
+  #{static} clamp(pct : int) : int
 }
 
 class HBridgeMotor extends Motor {
@@ -52,6 +53,7 @@ class DRV8833Motor extends Motor {
   -deadband_pct : int
   +set_speed(pct : int)
   +set_deadband(pct : int)
+  +deadband() : int
 }
 
 class Battery {
