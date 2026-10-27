@@ -43,3 +43,7 @@ class Tank:
             self._estopped = True
             self._left.coast()
             self._right.coast()
+
+    def estopped(self) -> bool:
+        """True while the E-stop is engaged."""
+        return self._estopped
