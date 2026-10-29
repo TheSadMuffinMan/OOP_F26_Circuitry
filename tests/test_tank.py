@@ -2,7 +2,7 @@
 
 import pytest
 
-from circuitry.parts import Battery, Motor
+from circuitry.parts import Battery, HBridgeMotor, Motor
 from circuitry.tank import Tank
 
 
@@ -114,3 +114,28 @@ def test_coast_works_any_time(
     tank.coast()
     assert left.last == "coast"
     assert right.last == "coast"
+
+
+# update() reads motor.speed(), so these use HBridgeMotor: it applies
+# speeds as-is, keeps the expected numbers simple.
+@pytest.fixture
+def hb_tank() -> Tank:
+    return Tank(HBridgeMotor(), HBridgeMotor(), Battery())
+
+
+def test_update_equal_speeds_drive_straight(hb_tank: Tank) -> None:
+    hb_tank.drive(50, 50)
+    hb_tank.update(1.0)
+    # 50% of 10 cells/s for 1 second, facing right.
+    assert hb_tank.x() == pytest.approx(5.0)
+    assert hb_tank.y() == pytest.approx(0.0)
+    assert hb_tank.heading() == pytest.approx(0.0)
+
+
+def test_update_opposite_speeds_spin_in_place(hb_tank: Tank) -> None:
+    hb_tank.drive(-60, 60)
+    hb_tank.update(0.5)
+    # Tracks at -6 and +6 cells/s, 2 cells apart: 6 rad/s for 0.5 s.
+    assert hb_tank.x() == pytest.approx(0.0)
+    assert hb_tank.y() == pytest.approx(0.0)
+    assert hb_tank.heading() == pytest.approx(3.0)
