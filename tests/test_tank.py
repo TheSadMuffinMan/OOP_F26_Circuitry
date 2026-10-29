@@ -181,3 +181,33 @@ def test_update_stopped_tank_does_not_drain(hb_tank: Tank) -> None:
     start = hb_tank.battery_mv()
     hb_tank.update(1.0)
     assert hb_tank.battery_mv() == start
+
+
+def test_update_keeps_driving_before_idle_timeout() -> None:
+    left, right = HBridgeMotor(), HBridgeMotor()
+    tank = Tank(left, right, Battery())
+    tank.drive(50, 50)
+    tank.update(0.55)
+    assert left.speed() == 50
+    assert right.speed() == 50
+
+
+def test_update_coasts_at_idle_timeout() -> None:
+    left, right = HBridgeMotor(), HBridgeMotor()
+    tank = Tank(left, right, Battery())
+    tank.drive(50, 50)
+    tank.update(0.6)
+    assert left.speed() == 0
+    assert right.speed() == 0
+
+
+def test_drive_restarts_idle_timer() -> None:
+    left, right = HBridgeMotor(), HBridgeMotor()
+    tank = Tank(left, right, Battery())
+    tank.drive(50, 50)
+    tank.update(0.4)
+    tank.drive(50, 50)
+    tank.update(0.4)
+    # 0.8 s in total, but only 0.4 s since the last command.
+    assert left.speed() == 50
+    assert right.speed() == 50
