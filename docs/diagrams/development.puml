@@ -5,7 +5,7 @@ title Development View - Package Diagram
 package "src/circuitry" as src {
   [app.py\nTankSim\n(python -m circuitry)] as app
   [controls.py\nControls] as controls
-  [screen.py\nScreen (curses)] as screen
+  [view.py\nTankView (Textual)] as view
   [tank.py\nTank] as tank
   [parts.py\nMotor, Battery] as parts
 }
@@ -14,18 +14,20 @@ package "tests" as tests
 package "raw-reference\n(read-only C++)" as raw
 
 app ..> controls
-app ..> screen
+app ..> view
 app ..> tank
 controls ..> tank
-screen ..> tank
+view ..> tank
 tank ..> parts
 
 tests ..> src : imports
 raw .. parts : modeled after
 
 note bottom of tests
-  Tests skip the Screen and call
-  TankSim.step() directly, so no
+  Tests call TankSim.step() and
+  TankView.format_status() directly.
+  The few TankView widget tests use
+  Textual's headless run_test(), so no
   terminal is needed in CI.
 end note
 @enduml

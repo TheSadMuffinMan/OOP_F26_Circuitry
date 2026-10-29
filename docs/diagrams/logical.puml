@@ -5,10 +5,14 @@ title Logical View - Class Diagram
 skinparam classAttributeIconSize 0
 hide empty members
 
+class TankApp <<textual.App>> {
+  -sim : TankSim
+  -view : TankView
+}
+
 class TankSim {
   -tank : Tank
   -controls : Controls
-  -screen : Screen
   -running : bool
   +run()
   +step(key : str, dt : float)
@@ -19,8 +23,9 @@ class Controls {
   +handle(key : str, tank : Tank) : str
 }
 
-class Screen {
+class TankView <<textual.Static>> {
   +draw(tank : Tank, message : str)
+  +{static} format_status(tank : Tank, message : str) : str
 }
 
 class Tank {
@@ -39,6 +44,8 @@ class Tank {
   +y() : float
   +heading() : float
   +battery_mv() : int
+  +left_speed() : int
+  +right_speed() : int
 }
 
 abstract class Motor {
@@ -68,11 +75,12 @@ class Battery {
   +is_empty() : bool
 }
 
+TankApp *-- TankSim
+TankApp *-- TankView
 TankSim *-- Tank
 TankSim *-- Controls
-TankSim *-- Screen
 Controls ..> Tank : sends commands to
-Screen ..> Tank : reads state from
+TankView ..> Tank : reads state from
 Tank *-- "2" Motor : left, right
 Tank *-- Battery
 
