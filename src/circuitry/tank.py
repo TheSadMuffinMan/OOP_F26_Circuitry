@@ -87,6 +87,12 @@ class Tank:
         load = (abs(self._left.speed()) + abs(self._right.speed())) // 2
         self._battery.drain(load, dt)
 
+        # Coasted once no drive command has come in for a while
+        self._idle_s += dt
+        if self._idle_s >= IDLE_COAST_S:
+            self._left.coast()
+            self._right.coast()
+
     def estopped(self) -> bool:
         """True while the E-stop is engaged."""
         return self._estopped
