@@ -4,16 +4,24 @@ from circuitry.parts import Motor, Battery
 
 
 class Tank:
-    """Drive commands go to the motors unless E-stopped."""
+    """Drive commands go to the motors unless E-stopped.
 
-    _estopped: bool = False
+    Position uses MATH-STYLE axes: x grows to the right and y grows
+    upward. Heading is in radians: 0 faces right, counter-clockwise.
+    Think unit circle.
+    """
 
     def __init__(self, left: Motor, right: Motor, battery: Battery) -> None:
-        # Parts are passed in rather than built here, so any kind of
-        # Motor can be used and tests can hand in fakes.
+        # Any kind of Motor can be used; tests can hand in fake motors.
         self._left = left
         self._right = right
         self._battery = battery
+        self._estopped = False
+        self._x = 0.0
+        self._y = 0.0
+        self._heading = 0.0
+        # Seconds since the last drive command, for the auto-coast.
+        self._idle_s = 0.0
 
     def drive(self, left: int, right: int) -> None:
         """Set the `left` and `right` track speeds. Ignored while E-stopped."""
