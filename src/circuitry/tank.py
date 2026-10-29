@@ -1,19 +1,38 @@
 """The tank: one battery and two tracks, each with their own motor."""
 
+import math
+
 from circuitry.parts import Motor, Battery
+
+# Cells per second when both tracks run at 100%.
+MAX_SPEED = 10.0
+
+# In cells.
+TRACK_WIDTH = 2.0
+
+# Seconds without a drive command before the tank coasts.
+IDLE_COAST_S = 0.6
 
 
 class Tank:
-    """Drive commands go to the motors unless E-stopped."""
+    """Drive commands go to the motors unless E-stopped.
 
-    _estopped: bool = False
+    Position uses MATH-STYLE axes: x grows to the right and y grows
+    upward. Heading is in radians: 0 faces right, counter-clockwise.
+    Think unit circle.
+    """
 
     def __init__(self, left: Motor, right: Motor, battery: Battery) -> None:
-        # Parts are passed in rather than built here, so any kind of
-        # Motor can be used and tests can hand in fakes.
+        # Any kind of Motor can be used; tests can hand in fake motors.
         self._left = left
         self._right = right
         self._battery = battery
+        self._estopped = False
+        self._x = 0.0
+        self._y = 0.0
+        self._heading = 0.0
+        # Seconds since the last drive command, for the auto-coast.
+        self._idle_s = 0.0
 
     def drive(self, left: int, right: int) -> None:
         """Set the `left` and `right` track speeds. Ignored while E-stopped."""
@@ -22,6 +41,7 @@ class Tank:
         else:
             self._left.set_speed(left)
             self._right.set_speed(right)
+            self._idle_s = 0.0
 
     def brake(self) -> None:
         """Stop both tracks hard. Works even while E-stopped."""
@@ -44,6 +64,51 @@ class Tank:
             self._left.coast()
             self._right.coast()
 
+    def update(self, dt: float) -> None:
+        """Advance the tank by `dt` seconds based on its track speeds.
+
+        Equal speeds go straight; opposite speeds spin in place.
+        """
+        if dt < 0:
+            raise ValueError("dt must not be negative")
+
+        left = self._left.speed() / 100 * MAX_SPEED
+        right = self._right.speed() / 100 * MAX_SPEED
+        forward = (left + right) / 2
+        # Positive turn is counter-clockwise (right track faster).
+        turn = (right - left) / TRACK_WIDTH
+
+        self._x += forward * math.cos(self._heading) * dt
+        self._y += forward * math.sin(self._heading) * dt
+        # Keep the heading in 0..2*pi to avoid the irrational.
+        self._heading = (self._heading + turn * dt) % math.tau
+
+        # Battery.drain() wants a whole-number load from 0 to 100.
+        load = (abs(self._left.speed()) + abs(self._right.speed())) // 2
+        self._battery.drain(load, dt)
+
+        # Coasted once no drive command has come in for a while
+        self._idle_s += dt
+        if self._idle_s >= IDLE_COAST_S:
+            self._left.coast()
+            self._right.coast()
+
     def estopped(self) -> bool:
         """True while the E-stop is engaged."""
         return self._estopped
+
+    def x(self) -> float:
+        """Horizontal position in cells. Grows to the right."""
+        return self._x
+
+    def y(self) -> float:
+        """Vertical position in cells. Grows upward."""
+        return self._y
+
+    def heading(self) -> float:
+        """Facing direction in radians. 0 is right, counter-clockwise."""
+        return self._heading
+
+    def battery_mv(self) -> int:
+        """Current battery voltage in millivolts."""
+        return self._battery.read_mv()

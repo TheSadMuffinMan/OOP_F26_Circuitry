@@ -2,7 +2,7 @@
 
 import pytest
 
-from circuitry.parts import Battery, Motor
+from circuitry.parts import DRAIN_MV_PER_S, Battery, HBridgeMotor, Motor
 from circuitry.tank import Tank
 
 
@@ -35,6 +35,13 @@ def motors() -> tuple[FakeMotor, FakeMotor]:
 def tank(motors: tuple[FakeMotor, FakeMotor]) -> Tank:
     left, right = motors
     return Tank(left, right, Battery())
+
+
+def test_new_tank_starts_at_origin_facing_right(tank: Tank) -> None:
+    assert tank.x() == 0.0
+    assert tank.y() == 0.0
+    assert tank.heading() == 0.0
+    assert tank.battery_mv() == Battery().read_mv()
 
 
 def test_drive_sets_both_speeds(
@@ -107,3 +114,100 @@ def test_coast_works_any_time(
     tank.coast()
     assert left.last == "coast"
     assert right.last == "coast"
+
+
+# update() reads motor.speed(), so these use HBridgeMotor: it applies
+# speeds as-is, keeps the expected numbers simple.
+@pytest.fixture
+def hb_tank() -> Tank:
+    return Tank(HBridgeMotor(), HBridgeMotor(), Battery())
+
+
+def test_update_equal_speeds_drive_straight(hb_tank: Tank) -> None:
+    hb_tank.drive(50, 50)
+    hb_tank.update(1.0)
+    # 50% of 10 cells/s for 1 second, facing right.
+    assert hb_tank.x() == pytest.approx(5.0)
+    assert hb_tank.y() == pytest.approx(0.0)
+    assert hb_tank.heading() == pytest.approx(0.0)
+
+
+def test_update_opposite_speeds_spin_in_place(hb_tank: Tank) -> None:
+    hb_tank.drive(-60, 60)
+    hb_tank.update(0.5)
+    # Tracks at -6 and +6 cells/s, 2 cells apart: 6 rad/s for 0.5 s.
+    assert hb_tank.x() == pytest.approx(0.0)
+    assert hb_tank.y() == pytest.approx(0.0)
+    assert hb_tank.heading() == pytest.approx(3.0)
+
+
+def test_update_faster_right_track_curves_left(hb_tank: Tank) -> None:
+    hb_tank.drive(40, 60)
+    for _ in range(5):
+        hb_tank.update(0.1)
+    assert hb_tank.x() > 0
+    assert hb_tank.y() > 0
+    assert hb_tank.heading() > 0
+
+
+def test_update_does_not_move_while_estopped(hb_tank: Tank) -> None:
+    hb_tank.drive(80, 80)
+    hb_tank.toggle_estop()
+    hb_tank.update(1.0)
+    assert hb_tank.x() == pytest.approx(0.0)
+    assert hb_tank.y() == pytest.approx(0.0)
+
+
+def test_update_rejects_negative_dt(hb_tank: Tank) -> None:
+    with pytest.raises(ValueError):
+        hb_tank.update(-0.1)
+
+
+def test_update_drains_battery_at_full_load(hb_tank: Tank) -> None:
+    start = hb_tank.battery_mv()
+    hb_tank.drive(100, 100)
+    hb_tank.update(1.0)
+    assert hb_tank.battery_mv() == start - round(DRAIN_MV_PER_S)
+
+
+def test_update_reverse_drains_like_forward(hb_tank: Tank) -> None:
+    start = hb_tank.battery_mv()
+    hb_tank.drive(-50, -50)
+    hb_tank.update(1.0)
+    assert hb_tank.battery_mv() == start - round(DRAIN_MV_PER_S / 2)
+
+
+def test_update_stopped_tank_does_not_drain(hb_tank: Tank) -> None:
+    start = hb_tank.battery_mv()
+    hb_tank.update(1.0)
+    assert hb_tank.battery_mv() == start
+
+
+def test_update_keeps_driving_before_idle_timeout() -> None:
+    left, right = HBridgeMotor(), HBridgeMotor()
+    tank = Tank(left, right, Battery())
+    tank.drive(50, 50)
+    tank.update(0.55)
+    assert left.speed() == 50
+    assert right.speed() == 50
+
+
+def test_update_coasts_at_idle_timeout() -> None:
+    left, right = HBridgeMotor(), HBridgeMotor()
+    tank = Tank(left, right, Battery())
+    tank.drive(50, 50)
+    tank.update(0.6)
+    assert left.speed() == 0
+    assert right.speed() == 0
+
+
+def test_drive_restarts_idle_timer() -> None:
+    left, right = HBridgeMotor(), HBridgeMotor()
+    tank = Tank(left, right, Battery())
+    tank.drive(50, 50)
+    tank.update(0.4)
+    tank.drive(50, 50)
+    tank.update(0.4)
+    # 0.8 s in total, but only 0.4 s since the last command.
+    assert left.speed() == 50
+    assert right.speed() == 50
