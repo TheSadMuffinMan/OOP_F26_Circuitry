@@ -7,8 +7,11 @@ from circuitry.parts import Motor, Battery
 # Cells per second when both tracks run at 100%.
 MAX_SPEED = 10.0
 
-# Distance between the two tracks, in cells.
+# In cells.
 TRACK_WIDTH = 2.0
+
+# Seconds without a drive command before the tank coasts.
+IDLE_COAST_S = 0.6
 
 
 class Tank:
@@ -38,6 +41,7 @@ class Tank:
         else:
             self._left.set_speed(left)
             self._right.set_speed(right)
+            self._idle_s = 0.0
 
     def brake(self) -> None:
         """Stop both tracks hard. Works even while E-stopped."""
