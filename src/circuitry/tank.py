@@ -112,3 +112,11 @@ class Tank:
     def battery_mv(self) -> int:
         """Current battery voltage in millivolts."""
         return self._battery.read_mv()
+
+    def left_speed(self) -> int:
+        """Current speed of the left motor in % from -100 to 100."""
+        return self._left.speed()
+
+    def right_speed(self) -> int:
+        """Current speed of the right motor in % from -100 to 100."""
+        return self._right.speed()
