@@ -34,6 +34,11 @@ class Tank {
   +coast()
   +toggle_estop()
   +update(dt : float)
+  +estopped() : bool
+  +x() : float
+  +y() : float
+  +heading() : float
+  +battery_mv() : int
 }
 
 abstract class Motor {
