@@ -139,3 +139,25 @@ def test_update_opposite_speeds_spin_in_place(hb_tank: Tank) -> None:
     assert hb_tank.x() == pytest.approx(0.0)
     assert hb_tank.y() == pytest.approx(0.0)
     assert hb_tank.heading() == pytest.approx(3.0)
+
+
+def test_update_faster_right_track_curves_left(hb_tank: Tank) -> None:
+    hb_tank.drive(40, 60)
+    for _ in range(5):
+        hb_tank.update(0.1)
+    assert hb_tank.x() > 0
+    assert hb_tank.y() > 0
+    assert hb_tank.heading() > 0
+
+
+def test_update_does_not_move_while_estopped(hb_tank: Tank) -> None:
+    hb_tank.drive(80, 80)
+    hb_tank.toggle_estop()
+    hb_tank.update(1.0)
+    assert hb_tank.x() == pytest.approx(0.0)
+    assert hb_tank.y() == pytest.approx(0.0)
+
+
+def test_update_rejects_negative_dt(hb_tank: Tank) -> None:
+    with pytest.raises(ValueError):
+        hb_tank.update(-0.1)
