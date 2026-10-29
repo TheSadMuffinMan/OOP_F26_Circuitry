@@ -1,6 +1,14 @@
 """The tank: one battery and two tracks, each with their own motor."""
 
+import math
+
 from circuitry.parts import Motor, Battery
+
+# Cells per second when both tracks run at 100%.
+MAX_SPEED = 10.0
+
+# Distance between the two tracks, in cells.
+TRACK_WIDTH = 2.0
 
 
 class Tank:
@@ -51,6 +59,25 @@ class Tank:
             self._estopped = True
             self._left.coast()
             self._right.coast()
+
+    def update(self, dt: float) -> None:
+        """Advance the tank by `dt` seconds based on its track speeds.
+
+        Equal speeds go straight; opposite speeds spin in place.
+        """
+        if dt < 0:
+            raise ValueError("dt must not be negative")
+
+        left = self._left.speed() / 100 * MAX_SPEED
+        right = self._right.speed() / 100 * MAX_SPEED
+        forward = (left + right) / 2
+        # Positive turn is counter-clockwise (right track faster).
+        turn = (right - left) / TRACK_WIDTH
+
+        self._x += forward * math.cos(self._heading) * dt
+        self._y += forward * math.sin(self._heading) * dt
+        # Keep the heading in 0..2*pi to avoid the irrational.
+        self._heading = (self._heading + turn * dt) % math.tau
 
     def estopped(self) -> bool:
         """True while the E-stop is engaged."""
