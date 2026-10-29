@@ -37,6 +37,13 @@ def tank(motors: tuple[FakeMotor, FakeMotor]) -> Tank:
     return Tank(left, right, Battery())
 
 
+def test_new_tank_starts_at_origin_facing_right(tank: Tank) -> None:
+    assert tank.x() == 0.0
+    assert tank.y() == 0.0
+    assert tank.heading() == 0.0
+    assert tank.battery_mv() == Battery().read_mv()
+
+
 def test_drive_sets_both_speeds(
     tank: Tank, motors: tuple[FakeMotor, FakeMotor]
 ) -> None:
