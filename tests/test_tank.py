@@ -2,7 +2,7 @@
 
 import pytest
 
-from circuitry.parts import Battery, HBridgeMotor, Motor
+from circuitry.parts import DRAIN_MV_PER_S, Battery, HBridgeMotor, Motor
 from circuitry.tank import Tank
 
 
@@ -161,3 +161,23 @@ def test_update_does_not_move_while_estopped(hb_tank: Tank) -> None:
 def test_update_rejects_negative_dt(hb_tank: Tank) -> None:
     with pytest.raises(ValueError):
         hb_tank.update(-0.1)
+
+
+def test_update_drains_battery_at_full_load(hb_tank: Tank) -> None:
+    start = hb_tank.battery_mv()
+    hb_tank.drive(100, 100)
+    hb_tank.update(1.0)
+    assert hb_tank.battery_mv() == start - round(DRAIN_MV_PER_S)
+
+
+def test_update_reverse_drains_like_forward(hb_tank: Tank) -> None:
+    start = hb_tank.battery_mv()
+    hb_tank.drive(-50, -50)
+    hb_tank.update(1.0)
+    assert hb_tank.battery_mv() == start - round(DRAIN_MV_PER_S / 2)
+
+
+def test_update_stopped_tank_does_not_drain(hb_tank: Tank) -> None:
+    start = hb_tank.battery_mv()
+    hb_tank.update(1.0)
+    assert hb_tank.battery_mv() == start
