@@ -10,9 +10,10 @@ whole simulation runs on one machine.
 
 | Class | Responsibility |
 | :--- | :--- |
-| `TankSim` | Owns the main loop. Each frame it passes a key to `Controls`, calls `Tank.update(dt)`, and asks `Screen` to redraw. `step(key, dt)` runs one frame, so tests can drive it without a terminal. |
+| `TankApp` | The Textual app. Holds a `TankSim` and a `TankView`. A timer calls `TankSim.step()` each frame, then `TankView.draw()`. Passes key presses from `on_key` into the sim. |
+| `TankSim` | Runs one frame with `step(key, dt)`: passes the key to `Controls` and calls `Tank.update(dt)`. Has no Textual imports, so tests can drive it without a terminal. |
 | `Controls` | Maps keys to tank actions (drive, brake, coast, E-stop) and returns a status message. |
-| `Screen` | Draws the tank and its status with curses. Read-only view of `Tank`. |
+| `TankView` | Textual `Static` widget that shows the tank's position, heading, track speeds, battery, E-stop state, and the latest message. `draw(tank, message)` redraws it. It is handed the tank each frame and only calls its getters, so it never changes it. |
 | `Tank` | Holds position, heading, and E-stop state. `update(dt)` moves the tank from its two track speeds, drains the battery, and coasts if no key has come in for a while. Ignores drive commands while E-stopped. |
 | `Motor` (abstract) | One track's motor. Stores a speed percentage; subclasses decide how a requested speed is applied. |
 | `HBridgeMotor` | Plain motor: the speed requested is the speed applied. |
@@ -31,7 +32,13 @@ whole simulation runs on one machine.
 - **`Motor` is abstract.** `Tank` only talks to `Motor`, so either motor type
   can be swapped in. This is the main inheritance and polymorphism example.
 - **Testable without a terminal.** `TankSim.step()` and the model classes
-  don't depend on curses; only `Screen` does.
+  don't depend on Textual; only `TankApp` and `TankView` do. The panel text
+  comes from `TankView.format_status()`, a static method tests can call
+  directly.
+- **`TankView`, not `Screen`.** Textual already has a `Screen` class, so the
+  view was renamed to avoid the clash.
+- **Messages are shown as plain text.** `TankView` wraps its text in a Rich
+  `Text` so square brackets in a message aren't read as Textual markup.
 
 ## Source material
 

@@ -2,7 +2,13 @@
 
 import pytest
 
-from circuitry.parts import DRAIN_MV_PER_S, Battery, HBridgeMotor, Motor
+from circuitry.parts import (
+    DRAIN_MV_PER_S,
+    Battery,
+    DRV8833Motor,
+    HBridgeMotor,
+    Motor,
+)
 from circuitry.tank import Tank
 
 
@@ -211,3 +217,29 @@ def test_drive_restarts_idle_timer() -> None:
     # 0.8 s in total, but only 0.4 s since the last command.
     assert left.speed() == 50
     assert right.speed() == 50
+
+
+def test_new_tank_track_speeds_are_zero(hb_tank: Tank) -> None:
+    assert hb_tank.left_speed() == 0
+    assert hb_tank.right_speed() == 0
+
+
+def test_track_speeds_follow_drive(hb_tank: Tank) -> None:
+    hb_tank.drive(-30, 70)
+    assert hb_tank.left_speed() == -30
+    assert hb_tank.right_speed() == 70
+
+
+def test_track_speeds_zero_after_estop(hb_tank: Tank) -> None:
+    hb_tank.drive(50, 50)
+    hb_tank.toggle_estop()
+    assert hb_tank.left_speed() == 0
+    assert hb_tank.right_speed() == 0
+
+
+def test_track_speeds_report_applied_speed() -> None:
+    # The deadband bumps 50% up to 60%; the getters show the bumped speed.
+    tank = Tank(DRV8833Motor(20), DRV8833Motor(20), Battery())
+    tank.drive(50, -50)
+    assert tank.left_speed() == 60
+    assert tank.right_speed() == -60

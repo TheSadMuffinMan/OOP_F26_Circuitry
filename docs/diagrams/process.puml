@@ -5,13 +5,15 @@ title Process View - One Frame of the Main Loop
 autonumber
 
 actor Player
+participant TankApp
 participant TankSim
 participant Controls
 participant Tank
-participant Screen
+participant TankView
 
 loop every frame (~20 per second) until Q
-  Player -> TankSim : presses a key (or nothing)
+  Player -> TankApp : presses a key (or nothing)
+  TankApp -> TankSim : step(key, dt)
   opt a key was pressed
     TankSim -> Controls : handle(key, tank)
     Controls -> Tank : drive / brake / coast / toggle_estop
@@ -23,7 +25,7 @@ loop every frame (~20 per second) until Q
     Drain battery.
     Coast if idle too long.
   end note
-  TankSim -> Screen : draw(tank, message)
-  Screen --> Player : updated terminal
+  TankApp -> TankView : draw(tank, message)
+  TankView --> Player : updated terminal
 end
 @enduml
