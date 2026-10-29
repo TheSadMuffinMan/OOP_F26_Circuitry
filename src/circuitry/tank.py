@@ -79,6 +79,10 @@ class Tank:
         # Keep the heading in 0..2*pi to avoid the irrational.
         self._heading = (self._heading + turn * dt) % math.tau
 
+        # Battery.drain() wants a whole-number load from 0 to 100.
+        load = (abs(self._left.speed()) + abs(self._right.speed())) // 2
+        self._battery.drain(load, dt)
+
     def estopped(self) -> bool:
         """True while the E-stop is engaged."""
         return self._estopped
