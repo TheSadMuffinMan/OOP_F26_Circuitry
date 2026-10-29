@@ -55,3 +55,19 @@ class Tank:
     def estopped(self) -> bool:
         """True while the E-stop is engaged."""
         return self._estopped
+
+    def x(self) -> float:
+        """Horizontal position in cells. Grows to the right."""
+        return self._x
+
+    def y(self) -> float:
+        """Vertical position in cells. Grows upward."""
+        return self._y
+
+    def heading(self) -> float:
+        """Facing direction in radians. 0 is right, counter-clockwise."""
+        return self._heading
+
+    def battery_mv(self) -> int:
+        """Current battery voltage in millivolts."""
+        return self._battery.read_mv()
