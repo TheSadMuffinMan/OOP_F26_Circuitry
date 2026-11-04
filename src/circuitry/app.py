@@ -1,8 +1,11 @@
 """Main loop: TankSim runs one frame at a time; TankApp shows it."""
 
+from textual.app import App, ComposeResult
+
 from circuitry.controls import Controls
 from circuitry.parts import Battery, HBridgeMotor
 from circuitry.tank import Tank
+from circuitry.view import TankView
 
 # Seconds per frame (about 20 frames a second).
 FRAME_S = 1 / 20
@@ -34,3 +37,10 @@ class TankSim:
     def message(self) -> str:
         """The latest status message for the screen"""
         return self._message
+
+
+class TankApp(App[None]):
+    """The Textual app: runs a TankSim on a timer and shows it."""
+
+    def compose(self) -> ComposeResult:
+        yield TankView()
