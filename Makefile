@@ -37,6 +37,11 @@ run-coverage:
 	if [ $$ec -eq 5 ]; then echo "No tests collected under $(TESTS)"; exit 0; fi; \
 	exit $$ec
 
+# play the game in this terminal (Q quits)
+.PHONY: run
+run:
+	PYTHONPATH=$(SRC) python -m circuitry
+
 .PHONY: clean
 clean:
 	# remove all caches recursively
