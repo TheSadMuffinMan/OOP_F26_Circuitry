@@ -7,16 +7,18 @@ hide empty members
 
 class TankApp <<textual.App>> {
   -sim : TankSim
-  -view : TankView
+  -pending_key : str | None
+  +on_key(event : Key)
+  -tick()
 }
 
 class TankSim {
   -tank : Tank
   -controls : Controls
-  -running : bool
-  +run()
-  +step(key : str, dt : float)
-  +quit()
+  -message : str
+  +step(key : str | None, dt : float) : str
+  +tank() : Tank
+  +message() : str
 }
 
 class Controls {
