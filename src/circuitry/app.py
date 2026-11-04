@@ -42,5 +42,15 @@ class TankSim:
 class TankApp(App[None]):
     """The Textual app: runs a TankSim on a timer and shows it."""
 
+    def __init__(self) -> None:
+        super().__init__()
+        self._sim = TankSim()
+
+        # Last key pressed
+        self._pending_key: str | None = None
+
     def compose(self) -> ComposeResult:
         yield TankView()
+
+    def on_mount(self) -> None:
+        self.set_interval(FRAME_S, self._tick)
