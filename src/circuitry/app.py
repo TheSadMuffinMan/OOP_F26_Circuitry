@@ -1,5 +1,6 @@
 """Main loop: TankSim runs one frame at a time; TankApp shows it."""
 
+from textual import events
 from textual.app import App, ComposeResult
 
 from circuitry.controls import Controls
@@ -54,3 +55,16 @@ class TankApp(App[None]):
 
     def on_mount(self) -> None:
         self.set_interval(FRAME_S, self._tick)
+
+    def on_key(self, event: events.Key) -> None:
+        """Quit on Q; any other key is saved for next frame."""
+        if event.key == "q":
+            self.exit()
+        else:
+            self._pending_key = event.key
+
+    def _tick(self) -> None:
+        """One frame: hand the saved key to the sim, then redraw."""
+        key, self._pending_key = self._pending_key, None
+        self._sim.step(key, FRAME_S)
+        self.query_one(TankView).draw(self._sim.tank(), self._sim.message())
