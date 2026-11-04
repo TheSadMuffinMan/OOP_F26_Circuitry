@@ -17,7 +17,7 @@ loop every frame (~20 per second) until Q
   opt a key was pressed
     TankSim -> Controls : handle(key, tank)
     Controls -> Tank : drive / brake / coast / toggle_estop
-    Controls --> TankSim : message ("Driving L=60 R=60")
+    Controls --> TankSim : message ("Forward")
   end
   TankSim -> Tank : update(dt)
   note right of Tank
