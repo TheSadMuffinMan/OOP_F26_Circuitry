@@ -19,3 +19,18 @@ class TankSim:
         self._tank = tank or Tank(HBridgeMotor(), HBridgeMotor(), Battery())
         self._controls = Controls()
         self._message = ""
+
+    def step(self, key: str | None, dt: float) -> str:
+        """Run one frame: apply `key` (None if no key), then move the tank."""
+        if key is not None:
+            self._message = self._controls.handle(key, self._tank)
+        self._tank.update(dt)
+        return self._message
+
+    def tank(self) -> Tank:
+        """The tank being simulated"""
+        return self._tank
+
+    def message(self) -> str:
+        """The latest status message for the screen"""
+        return self._message
