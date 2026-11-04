@@ -15,7 +15,6 @@ FRAME_S = 1 / 20
 class TankSim:
     """Runs the game one frame at a time. Has no Textual code, so tests
     can call step() directly.
-    
     Tests can pass their own tank; simulation/game builds a default one
     """
 

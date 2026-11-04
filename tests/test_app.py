@@ -1,8 +1,11 @@
 """Tests for TankSim. These call step() directly, no TUI"""
 
+import asyncio
+
 import pytest
 
-from circuitry.app import TankSim
+from circuitry.app import TankApp, TankSim
+from circuitry.view import TankView
 
 
 @pytest.fixture
@@ -32,3 +35,27 @@ def test_estop_blocks_driving(sim: TankSim) -> None:
     assert sim.step("x", 0.05) == "E-stop ON"
     assert sim.step("w", 0.05) == "E-stop active: drive ignored"
     assert sim.tank().x() == 0.0
+
+
+def test_app_w_key_drives_forward() -> None:
+    async def run() -> str:
+        app = TankApp()
+        async with app.run_test() as pilot:
+            await pilot.press("w")
+            await pilot.pause(0.2)  # a few frames
+            return str(app.query_one(TankView).render())
+
+    shown = asyncio.run(run())
+    assert shown.endswith("> Forward")
+    assert "x=   0.0" not in shown
+
+
+def test_app_q_quits() -> None:
+    async def run() -> bool:
+        app = TankApp()
+        async with app.run_test() as pilot:
+            await pilot.press("q")
+            await pilot.pause()
+            return app.is_running
+
+    assert asyncio.run(run()) is False
