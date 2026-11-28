@@ -35,8 +35,11 @@ class Tank:
         self._idle_s = 0.0
 
     def drive(self, left: int, right: int) -> None:
-        """Set the `left` and `right` track speeds. Ignored while E-stopped."""
-        if self._estopped:
+        """Set the `left` and `right` track speeds.
+
+        Ignored while E-stopped or once the battery is empty.
+        """
+        if self._estopped or self._battery.is_empty():
             return
         else:
             self._left.set_speed(left)
@@ -87,6 +90,10 @@ class Tank:
         load = (abs(self._left.speed()) + abs(self._right.speed())) // 2
         self._battery.drain(load, dt)
 
+        # not the best "simulation", but the logic fits well
+        if self._battery.is_empty():
+            self.coast()
+
         # Coasted once no drive command has come in for a while
         self._idle_s += dt
         if self._idle_s >= IDLE_COAST_S:
@@ -108,6 +115,10 @@ class Tank:
     def heading(self) -> float:
         """Facing direction in radians. 0 is right, counter-clockwise."""
         return self._heading
+
+    def battery_empty(self) -> bool:
+        """True once the battery has run out. The tank can't drive after."""
+        return self._battery.is_empty()
 
     def battery_mv(self) -> int:
         """Current battery voltage in millivolts."""

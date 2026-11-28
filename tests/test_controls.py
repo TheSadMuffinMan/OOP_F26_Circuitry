@@ -123,3 +123,14 @@ def test_unknown_key_leaves_tank_alone(
     assert controls.handle(key, tank) == f"Unknown key: {key}"
     assert left.speed() == 40
     assert right.speed() == 40
+
+
+@pytest.mark.parametrize("key", ["w", "s", "a", "d"])
+def test_drive_keys_ignored_when_battery_empty(
+    controls: Controls, key: str
+) -> None:
+    tank = Tank(HBridgeMotor(), HBridgeMotor(), Battery(full_mv=1))
+    tank.drive(100, 100)
+    tank.update(1.0)  # drains the 1 mV battery
+    assert controls.handle(key, tank) == "Battery empty: drive ignored"
+    assert (tank.left_speed(), tank.right_speed()) == (0, 0)

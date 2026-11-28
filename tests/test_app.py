@@ -5,6 +5,8 @@ import asyncio
 import pytest
 
 from circuitry.app import TankApp, TankSim
+from circuitry.parts import Battery, HBridgeMotor
+from circuitry.tank import Tank
 from circuitry.view import TankView
 
 
@@ -35,6 +37,14 @@ def test_estop_blocks_driving(sim: TankSim) -> None:
     assert sim.step("x", 0.05) == "E-stop ON"
     assert sim.step("w", 0.05) == "E-stop active: drive ignored"
     assert sim.tank().x() == 0.0
+
+
+def test_message_when_battery_runs_out() -> None:
+    # 10 mV lasts the first short frame, then runs out.
+    sim = TankSim(Tank(HBridgeMotor(), HBridgeMotor(), Battery(full_mv=10)))
+    assert sim.step("w", 0.05) == "Forward"
+    assert sim.step("w", 1.0) == "Battery empty"
+    assert sim.step("w", 0.05) == "Battery empty: drive ignored"
 
 
 def test_app_w_key_drives_forward() -> None:

@@ -29,8 +29,8 @@ class Controls:
         """
         match key:
             case "w" | "s" | "a" | "d":
-                # Tank.drive() already ignores commands while E-stopped;
-                # checking here as well lets the player see why.
+                if tank.battery_empty():
+                    return "Battery empty: drive ignored"
                 if tank.estopped():
                     return "E-stop active: drive ignored"
                 left, right, label = self.DRIVE_KEYS[key]
