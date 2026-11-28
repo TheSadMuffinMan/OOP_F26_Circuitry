@@ -1,5 +1,7 @@
 """Tests for the Tank class."""
 
+import math
+
 import pytest
 
 from circuitry.parts import (
@@ -9,7 +11,7 @@ from circuitry.parts import (
     HBridgeMotor,
     Motor,
 )
-from circuitry.tank import Tank
+from circuitry.tank import ARENA_H, ARENA_W, Tank
 
 
 class FakeMotor(Motor):
@@ -267,3 +269,33 @@ def test_drive_ignored_when_battery_empty() -> None:
     x = tank.x()
     tank.update(1.0)
     assert tank.x() == x
+
+
+def test_new_tank_has_not_hit_wall(hb_tank: Tank) -> None:
+    assert not hb_tank.hit_wall()
+
+
+def test_tank_stops_at_right_wall(hb_tank: Tank) -> None:
+    hb_tank.drive(100, 100)
+    hb_tank.update(5.0)  # 50 cells, well past the wall
+    assert hb_tank.x() == pytest.approx(ARENA_W / 2)
+    assert hb_tank.hit_wall()
+
+
+def test_tank_stops_at_bottom_wall(hb_tank: Tank) -> None:
+    # Spins clockwise at 10 rad/s for a quarter turn to face down
+    hb_tank.drive(100, -100)
+    hb_tank.update(math.pi / 20)
+    hb_tank.drive(100, 100)
+    hb_tank.update(5.0)
+    assert hb_tank.y() == pytest.approx(-ARENA_H / 2)
+    assert hb_tank.hit_wall()
+
+
+def test_tank_can_back_away_from_wall(hb_tank: Tank) -> None:
+    hb_tank.drive(100, 100)
+    hb_tank.update(5.0)
+    hb_tank.drive(-50, -50)
+    hb_tank.update(1.0)
+    assert hb_tank.x() == pytest.approx(ARENA_W / 2 - 5.0)
+    assert not hb_tank.hit_wall()

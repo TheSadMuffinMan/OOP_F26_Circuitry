@@ -13,6 +13,10 @@ TRACK_WIDTH = 2.0
 # Seconds without a drive command before the tank coasts.
 IDLE_COAST_S = 0.6
 
+# Arena size in cells, centered on (0, 0). The tank can't leave it.
+ARENA_W = 40.0
+ARENA_H = 20.0
+
 
 class Tank:
     """Drive commands go to the motors unless E-stopped.
@@ -31,6 +35,7 @@ class Tank:
         self._x = 0.0
         self._y = 0.0
         self._heading = 0.0
+        self._hit_wall = False
         # Seconds since the last drive command, for the auto-coast.
         self._idle_s = 0.0
 
@@ -81,8 +86,12 @@ class Tank:
         # Positive turn is counter-clockwise (right track faster).
         turn = (right - left) / TRACK_WIDTH
 
-        self._x += forward * math.cos(self._heading) * dt
-        self._y += forward * math.sin(self._heading) * dt
+        new_x = self._x + forward * math.cos(self._heading) * dt
+        new_y = self._y + forward * math.sin(self._heading) * dt
+        # Stop at the arena walls. The tank can still turn or back away.
+        self._x = self._clamp(new_x, ARENA_W / 2)
+        self._y = self._clamp(new_y, ARENA_H / 2)
+        self._hit_wall = (self._x, self._y) != (new_x, new_y)
         # Keep the heading in 0..2*pi to avoid the irrational.
         self._heading = (self._heading + turn * dt) % math.tau
 
@@ -99,6 +108,15 @@ class Tank:
         if self._idle_s >= IDLE_COAST_S:
             self._left.coast()
             self._right.coast()
+
+    @staticmethod
+    def _clamp(value: float, limit: float) -> float:
+        """Limit `value` to -limit..limit."""
+        return max(-limit, min(limit, value))
+
+    def hit_wall(self) -> bool:
+        """True if the last update() pushed the tank into a wall."""
+        return self._hit_wall
 
     def estopped(self) -> bool:
         """True while the E-stop is engaged."""

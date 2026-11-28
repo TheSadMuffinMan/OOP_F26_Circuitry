@@ -69,3 +69,11 @@ def test_app_q_quits() -> None:
             return app.is_running
 
     assert asyncio.run(run()) is False
+
+
+def test_message_when_tank_hits_wall(sim: TankSim) -> None:
+    # 10 s at 6 cells/s is well past the wall 20 cells away.
+    for _ in range(20):
+        sim.step("w", 0.5)
+    assert sim.message() == "Hit wall"
+    assert sim.step("s", 0.05) == "Reverse"

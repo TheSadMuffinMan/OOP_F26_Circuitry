@@ -29,6 +29,8 @@ class TankSim:
             self._message = self._controls.handle(key, self._tank)
         was_empty = self._tank.battery_empty()
         self._tank.update(dt)
+        if self._tank.hit_wall():
+            self._message = "Hit wall"
         if self._tank.battery_empty() and not was_empty:
             self._message = "Battery empty"
         return self._message
