@@ -5,6 +5,9 @@ import asyncio
 import pytest
 
 from circuitry.app import TankApp, TankSim
+from circuitry.controls import Controls
+from circuitry.parts import Battery, HBridgeMotor
+from circuitry.tank import MAX_SPEED, Tank
 from circuitry.view import TankView
 
 
@@ -20,8 +23,9 @@ def test_idle_step_does_not_move(sim: TankSim) -> None:
 
 def test_w_drives_forward_and_message_stays(sim: TankSim) -> None:
     assert sim.step("w", 0.5) == "Forward"
-    # 60% of 10 cells/s for half a second.
-    assert sim.tank().x() == pytest.approx(3.0)
+    # W's track speed (in %) of MAX_SPEED cells/s, for half a second.
+    pct = Controls.DRIVE_KEYS["w"][0]
+    assert sim.tank().x() == pytest.approx(pct / 100 * MAX_SPEED * 0.5)
     assert sim.step(None, 0.05) == "Forward"
 
 
@@ -35,6 +39,14 @@ def test_estop_blocks_driving(sim: TankSim) -> None:
     assert sim.step("x", 0.05) == "E-stop ON"
     assert sim.step("w", 0.05) == "E-stop active: drive ignored"
     assert sim.tank().x() == 0.0
+
+
+def test_message_when_battery_runs_out() -> None:
+    # 10 mV lasts the first short frame, then runs out.
+    sim = TankSim(Tank(HBridgeMotor(), HBridgeMotor(), Battery(full_mv=10)))
+    assert sim.step("w", 0.05) == "Forward"
+    assert sim.step("w", 60.0) == "Battery empty"
+    assert sim.step("w", 0.05) == "Battery empty: drive ignored"
 
 
 def test_app_w_key_drives_forward() -> None:
@@ -59,3 +71,11 @@ def test_app_q_quits() -> None:
             return app.is_running
 
     assert asyncio.run(run()) is False
+
+
+def test_message_when_tank_hits_wall(sim: TankSim) -> None:
+    # One minute of W is well past the wall at any sensible speed.
+    for _ in range(120):
+        sim.step("w", 0.5)
+    assert sim.message() == "Hit wall"
+    assert sim.step("s", 0.05) == "Reverse"

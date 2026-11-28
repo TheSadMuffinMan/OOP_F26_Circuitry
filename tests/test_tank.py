@@ -1,5 +1,7 @@
 """Tests for the Tank class."""
 
+import math
+
 import pytest
 
 from circuitry.parts import (
@@ -9,7 +11,7 @@ from circuitry.parts import (
     HBridgeMotor,
     Motor,
 )
-from circuitry.tank import Tank
+from circuitry.tank import ARENA_H, ARENA_W, Tank
 
 
 class FakeMotor(Motor):
@@ -243,3 +245,57 @@ def test_track_speeds_report_applied_speed() -> None:
     tank.drive(50, -50)
     assert tank.left_speed() == 60
     assert tank.right_speed() == -60
+
+
+# A tiny battery that runs out after 0.1 s at full load.
+def tiny_battery() -> Battery:
+    return Battery(full_mv=10, drain_mv_per_s=100)
+
+
+def test_empty_battery_stops_tank() -> None:
+    tank = Tank(HBridgeMotor(), HBridgeMotor(), tiny_battery())
+    tank.drive(100, 100)
+    tank.update(0.2)
+    assert tank.battery_empty()
+    assert (tank.left_speed(), tank.right_speed()) == (0, 0)
+
+
+def test_drive_ignored_when_battery_empty() -> None:
+    tank = Tank(HBridgeMotor(), HBridgeMotor(), tiny_battery())
+    tank.drive(100, 100)
+    tank.update(0.2)
+    tank.drive(50, 50)
+    assert (tank.left_speed(), tank.right_speed()) == (0, 0)
+    x = tank.x()
+    tank.update(1.0)
+    assert tank.x() == x
+
+
+def test_new_tank_has_not_hit_wall(hb_tank: Tank) -> None:
+    assert not hb_tank.hit_wall()
+
+
+def test_tank_stops_at_right_wall(hb_tank: Tank) -> None:
+    hb_tank.drive(100, 100)
+    hb_tank.update(5.0)  # 50 cells, well past the wall
+    assert hb_tank.x() == pytest.approx(ARENA_W / 2)
+    assert hb_tank.hit_wall()
+
+
+def test_tank_stops_at_bottom_wall(hb_tank: Tank) -> None:
+    # Spins clockwise at 10 rad/s for a quarter turn to face down
+    hb_tank.drive(100, -100)
+    hb_tank.update(math.pi / 20)
+    hb_tank.drive(100, 100)
+    hb_tank.update(5.0)
+    assert hb_tank.y() == pytest.approx(-ARENA_H / 2)
+    assert hb_tank.hit_wall()
+
+
+def test_tank_can_back_away_from_wall(hb_tank: Tank) -> None:
+    hb_tank.drive(100, 100)
+    hb_tank.update(5.0)
+    hb_tank.drive(-50, -50)
+    hb_tank.update(1.0)
+    assert hb_tank.x() == pytest.approx(ARENA_W / 2 - 5.0)
+    assert not hb_tank.hit_wall()

@@ -13,8 +13,8 @@ whole simulation runs on one machine.
 | `TankApp` | The Textual app. Holds a `TankSim` and a `TankView`. A timer calls `TankSim.step()` each frame, then `TankView.draw()`. Passes key presses from `on_key` into the sim. |
 | `TankSim` | Runs one frame with `step(key, dt)`: passes the key to `Controls` and calls `Tank.update(dt)`. Has no Textual imports, so tests can drive it without a terminal. |
 | `Controls` | Maps keys to tank actions (drive, brake, coast, E-stop) and returns a status message. |
-| `TankView` | Textual `Static` widget that shows the tank's position, heading, track speeds, battery, E-stop state, and the latest message. `draw(tank, message)` redraws it. It is handed the tank each frame and only calls its getters, so it never changes it. |
-| `Tank` | Holds position, heading, and E-stop state. `update(dt)` moves the tank from its two track speeds, drains the battery, and coasts if no key has come in for a while. Ignores drive commands while E-stopped. |
+| `TankView` | Textual `Static` widget that shows a map of the arena with the tank as an arrow, then its position, heading, track speeds, battery, E-stop state, and the latest message. `draw(tank, message)` redraws it. It is handed the tank each frame and only calls its getters, so it never changes it. |
+| `Tank` | Holds position, heading, and E-stop state. `update(dt)` moves the tank from its two track speeds, keeps it inside the arena, drains the battery, and coasts if no key has come in for a while. Ignores drive commands while E-stopped or once the battery is empty. |
 | `Motor` (abstract) | One track's motor. Stores a speed percentage; subclasses decide how a requested speed is applied. |
 | `HBridgeMotor` | Plain motor: the speed requested is the speed applied. |
 | `DRV8833Motor` | Adds a deadband: small speeds are bumped up so the motor actually moves. |
@@ -35,6 +35,22 @@ whole simulation runs on one machine.
   don't depend on Textual; only `TankApp` and `TankView` do. The panel text
   comes from `TankView.format_status()`, a static method tests can call
   directly.
+- **The tank stops at the arena walls.** The arena is 40 x 20 cells,
+  centered on (0, 0). When a move would leave it, `Tank.update()` clamps the
+  position to the edge and `hit_wall()` turns true, and the message line
+  shows "Hit wall". The tank can still spin or back away. We chose stopping
+  over wrapping around because a real tank can't drive through a wall.
+  Pushing into a wall keeps the motors running and draining the battery,
+  like tracks grinding against it.
+- **An empty battery stops the tank for good.** Once the battery reaches
+  0 V the tank coasts to a stop and drive keys are ignored, with the message
+  "Battery empty" (then "Battery empty: drive ignored" on later drive keys).
+  Brake, E-stop, and Q still work. There is no recharge; restart the program
+  to get a full battery.
+- **The map keeps the arena's shape.** The map uses one column per cell
+  across but one row per two cells down, because terminal characters are
+  about twice as tall as they are wide. `TankView.format_map()` builds it as
+  plain text so tests can check it without Textual.
 - **`TankView`, not `Screen`.** Textual already has a `Screen` class, so the
   view was renamed to avoid the clash.
 - **Messages are shown as plain text.** `TankView` wraps its text in a Rich

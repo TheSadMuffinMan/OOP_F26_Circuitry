@@ -28,13 +28,15 @@ def controls() -> Controls:
     return Controls()
 
 
+# Speeds come from DRIVE_KEYS so they can be tuned without breaking tests.
+# The signs are what each key must get right.
 @pytest.mark.parametrize(
-    "key, left_pct, right_pct, message",
+    "key, left_sign, right_sign, message",
     [
-        ("w", 60, 60, "Forward"),
-        ("s", -60, -60, "Reverse"),
-        ("a", -60, 60, "Spin left"),
-        ("d", 60, -60, "Spin right"),
+        ("w", 1, 1, "Forward"),
+        ("s", -1, -1, "Reverse"),
+        ("a", -1, 1, "Spin left"),
+        ("d", 1, -1, "Spin right"),
     ],
 )
 def test_drive_keys(
@@ -42,14 +44,16 @@ def test_drive_keys(
     tank: Tank,
     motors: tuple[HBridgeMotor, HBridgeMotor],
     key: str,
-    left_pct: int,
-    right_pct: int,
+    left_sign: int,
+    right_sign: int,
     message: str,
 ) -> None:
     left, right = motors
+    left_pct, right_pct, _ = Controls.DRIVE_KEYS[key]
     assert controls.handle(key, tank) == message
     assert left.speed() == left_pct
     assert right.speed() == right_pct
+    assert (left_pct * left_sign > 0) and (right_pct * right_sign > 0)
 
 
 @pytest.mark.parametrize("key", ["w", "s", "a", "d"])
@@ -123,3 +127,14 @@ def test_unknown_key_leaves_tank_alone(
     assert controls.handle(key, tank) == f"Unknown key: {key}"
     assert left.speed() == 40
     assert right.speed() == 40
+
+
+@pytest.mark.parametrize("key", ["w", "s", "a", "d"])
+def test_drive_keys_ignored_when_battery_empty(
+    controls: Controls, key: str
+) -> None:
+    tank = Tank(HBridgeMotor(), HBridgeMotor(), Battery(full_mv=1))
+    tank.drive(100, 100)
+    tank.update(1.0)  # drains the 1 mV battery
+    assert controls.handle(key, tank) == "Battery empty: drive ignored"
+    assert (tank.left_speed(), tank.right_speed()) == (0, 0)
