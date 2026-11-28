@@ -12,7 +12,7 @@ from textual.app import App, ComposeResult
 
 from circuitry.parts import Battery, HBridgeMotor
 from circuitry.tank import Tank
-from circuitry.view import TankView
+from circuitry.view import MAP_COLS, MAP_ROWS, TankView
 
 
 @pytest.fixture
@@ -75,6 +75,33 @@ def test_format_status_does_not_change_tank(tank: Tank) -> None:
     assert tank.right_speed() == 60
 
 
+def test_map_is_a_box_of_the_right_size(tank: Tank) -> None:
+    lines = TankView.format_map(tank).split("\n")
+    assert len(lines) == MAP_ROWS + 2
+    assert all(len(line) == MAP_COLS + 2 for line in lines)
+    assert lines[0] == lines[-1] == "+" + "-" * MAP_COLS + "+"
+
+
+def test_map_shows_new_tank_in_the_middle(tank: Tank) -> None:
+    lines = TankView.format_map(tank).split("\n")
+    # +1 on each to skip the border.
+    assert lines[MAP_ROWS // 2 + 1][MAP_COLS // 2 + 1] == ">"
+
+
+def test_map_shows_tank_at_right_wall(tank: Tank) -> None:
+    tank.drive(100, 100)
+    tank.update(5.0)
+    lines = TankView.format_map(tank).split("\n")
+    assert lines[MAP_ROWS // 2 + 1].endswith(">|")
+
+
+def test_map_arrow_follows_heading(tank: Tank) -> None:
+    tank.drive(-60, 60)
+    tank.update(math.pi / 12)  # quarter turn, now facing up
+    assert "^" in TankView.format_map(tank)
+    assert ">" not in TankView.format_map(tank)
+
+
 class ViewApp(App[None]):
     """Smallest app that holds a TankView, for the pilot tests."""
 
@@ -99,7 +126,11 @@ def render_in_app(tank: Tank, message: str, size: tuple[int, int]) -> str:
 def test_draw_shows_status(tank: Tank) -> None:
     tank.drive(60, 60)
     shown = render_in_app(tank, "Forward", (80, 24))
-    assert shown == TankView.format_status(tank, "Forward")
+    assert shown == (
+        TankView.format_map(tank)
+        + "\n"
+        + TankView.format_status(tank, "Forward")
+    )
 
 
 def test_renders_on_small_terminal(tank: Tank) -> None:

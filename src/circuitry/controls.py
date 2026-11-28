@@ -14,10 +14,10 @@ class Controls:
     # key -> (left track %, right track %, status message).
     # Opposite track speeds spin the tank in place.
     DRIVE_KEYS = {
-        "w": (60, 60, "Forward"),
-        "s": (-60, -60, "Reverse"),
-        "a": (-60, 60, "Spin left"),
-        "d": (60, -60, "Spin right"),
+        "w": (15, 15, "Forward"),
+        "s": (-15, -15, "Reverse"),
+        "a": (-15, 15, "Spin left"),
+        "d": (15, -15, "Spin right"),
     }
 
     def handle(self, key: str, tank: Tank) -> str:

@@ -6,18 +6,47 @@ Only reads from a tank and never alters it.
 import math
 from textual.widgets import Static
 from rich.text import Text
-from circuitry.tank import Tank
+from circuitry.tank import ARENA_H, ARENA_W, Tank
+
+# map size in chars, not counting the border
+# one column per cell across, one row per two cells down
+MAP_COLS = int(ARENA_W) + 1
+MAP_ROWS = int(ARENA_H) // 2 + 1
+
+# Tank symbol for each quarter turn, starting from facing right
+ARROWS = ">^<v"
 
 
 class TankView(Static):
     """
     View never actually holds a tank nor edits it.
-    The app itself will pass a tank to the widget every time it needs to refresh.
+    The app itself passes a tank to the widget every time it needs to refresh
     """
 
     def draw(self, tank: Tank, message: str) -> None:
         """Redraw with the tank's current state and the latest message."""
-        self.update(Text(self.format_status(tank, message)))
+        text = self.format_map(tank) + "\n" + self.format_status(tank, message)
+        self.update(Text(text))
+
+    @staticmethod
+    def format_map(tank: Tank) -> str:
+        """The arena as a box of text, with an arrow where the tank is."""
+        # Tank coords have (0, 0) in the middle and y growing upward;
+        # screen rows start at the top, so y is flipped
+        col = round(tank.x() + ARENA_W / 2)
+        row = round((ARENA_H / 2 - tank.y()) / 2)
+        # Round the heading to the nearest quarter turn.
+        arrow = ARROWS[round(tank.heading() / (math.pi / 2)) % 4]
+
+        border = "+" + "-" * MAP_COLS + "+"
+        lines = [border]
+        for r in range(MAP_ROWS):
+            cells = [" "] * MAP_COLS
+            if r == row:
+                cells[col] = arrow
+            lines.append("|" + "".join(cells) + "|")
+        lines.append(border)
+        return "\n".join(lines)
 
     @staticmethod
     def format_status(tank: Tank, message: str) -> str:
