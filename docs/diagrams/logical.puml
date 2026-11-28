@@ -27,6 +27,7 @@ class Controls {
 
 class TankView <<textual.Static>> {
   +draw(tank : Tank, message : str)
+  +{static} format_map(tank : Tank) : str
   +{static} format_status(tank : Tank, message : str) : str
 }
 
@@ -35,6 +36,7 @@ class Tank {
   -y : float
   -heading : float
   -estopped : bool
+  -hit_wall : bool
   -idle_s : float
   +drive(left : int, right : int)
   +brake()
@@ -42,12 +44,15 @@ class Tank {
   +toggle_estop()
   +update(dt : float)
   +estopped() : bool
+  +hit_wall() : bool
   +x() : float
   +y() : float
   +heading() : float
   +battery_mv() : int
+  +battery_empty() : bool
   +left_speed() : int
   +right_speed() : int
+  -{static} clamp(value : float, limit : float) : float
 }
 
 abstract class Motor {
@@ -98,7 +103,11 @@ note bottom of HBridgeMotor
 end note
 note right of Tank
   update(dt) moves the tank from its
-  two track speeds, drains the battery,
-  and coasts if no key came in for a while.
+  two track speeds, stops it at the
+  arena walls (40 x 20 cells), drains
+  the battery, and coasts if no key
+  came in for a while. Drive commands
+  are ignored while E-stopped or once
+  the battery is empty.
 end note
 @enduml
