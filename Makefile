@@ -8,6 +8,13 @@ TESTS = ./tests
 
 PY_FILES = $(shell find $(SRC) $(TESTS) -name '*.py' 2>/dev/null)
 
+# PlantUML is downloaded once into .cache/ (git-ignored). It needs Java and
+# Graphviz, which the Dockerfile installs.
+PLANTUML_VERSION = 1.2024.7
+PLANTUML_JAR = .cache/plantuml-$(PLANTUML_VERSION).jar
+PLANTUML_URL = https://github.com/plantuml/plantuml/releases/download/v$(PLANTUML_VERSION)/plantuml-$(PLANTUML_VERSION).jar
+DIAGRAMS = docs/diagrams
+
 .PHONY: all
 all: check-style check-type run-test clean
 	@echo "All checks passed"
@@ -41,6 +48,16 @@ run-coverage:
 .PHONY: run
 run:
 	PYTHONPATH=$(SRC) python -m circuitry
+
+# render every docs/diagrams/*.puml to docs/diagrams/png/
+.PHONY: diagrams
+diagrams: $(PLANTUML_JAR)
+	java -Djava.awt.headless=true -jar $(PLANTUML_JAR) -failfast2 -tpng -o png $(DIAGRAMS)/*.puml
+	@echo "Diagrams written to $(DIAGRAMS)/png/"
+
+$(PLANTUML_JAR):
+	mkdir -p $(dir $@)
+	curl -fsSL -o $@ $(PLANTUML_URL)
 
 .PHONY: clean
 clean:

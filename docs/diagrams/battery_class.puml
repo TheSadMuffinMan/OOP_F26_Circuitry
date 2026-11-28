@@ -38,12 +38,13 @@ end note
 
 note right of Battery::read_mv
   Returns voltage_mv.
-  Screen shows this as the battery level.
+  TankView shows this as the battery level.
 end note
 
 note right of Battery::is_empty
   True once voltage_mv reaches 0.
-  Tank uses this to stop (see issue #13).
+  Tank then coasts to a stop and ignores
+  drive commands for good.
 end note
 
 note left of Tank

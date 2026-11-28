@@ -24,8 +24,11 @@ tests ..> src : imports
 raw .. parts : modeled after
 
 note bottom of tests
-  Tests call TankSim.step() and
+  Tests call TankSim.step(),
+  TankView.format_map() and
   TankView.format_status() directly.
+  test_scenarios.py has one test
+  per use case (UC1-UC6).
   The few TankView widget tests use
   Textual's headless run_test(), so no
   terminal is needed in CI.

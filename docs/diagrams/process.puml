@@ -22,10 +22,14 @@ loop every frame (~20 per second) until Q
   TankSim -> Tank : update(dt)
   note right of Tank
     Move from track speeds.
-    Drain battery.
+    Stop at the arena walls.
+    Drain battery; stop if empty.
     Coast if idle too long.
   end note
+  opt tank hit a wall or the battery just ran out
+    TankSim -> TankSim : message = "Hit wall"\nor "Battery empty"
+  end
   TankApp -> TankView : draw(tank, message)
-  TankView --> Player : updated terminal
+  TankView --> Player : updated map and status
 end
 @enduml
