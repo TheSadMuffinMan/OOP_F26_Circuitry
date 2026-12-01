@@ -10,7 +10,7 @@ node "Player's computer" {
   }
 }
 
-node "GitHub Actions\n(Docker dev container)" {
+node "GitHub Actions\n(ubuntu-latest)" {
   artifact "pytest" as tests
 }
 

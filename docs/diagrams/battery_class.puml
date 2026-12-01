@@ -19,7 +19,7 @@ class Battery {
   +is_empty() : bool
 }
 
-Tank *-- "1" Battery : owns >
+Tank o-- "1" Battery : has >
 
 note right of Battery::voltage_mv
   Current voltage in millivolts. A float so
