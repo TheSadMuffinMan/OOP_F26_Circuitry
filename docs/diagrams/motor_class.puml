@@ -32,7 +32,7 @@ class DRV8833Motor extends Motor {
   +deadband() : int
 }
 
-Tank *-- "2" Motor : left, right >
+Tank o-- "2" Motor : left, right >
 
 note right of Motor::speed_pct
   The speed the motor is actually running at,

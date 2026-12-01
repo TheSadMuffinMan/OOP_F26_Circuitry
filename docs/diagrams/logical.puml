@@ -88,13 +88,13 @@ TankSim *-- Tank
 TankSim *-- Controls
 Controls ..> Tank : sends commands to
 TankView ..> Tank : reads state from
-Tank *-- "2" Motor : left, right
-Tank *-- Battery
+Tank o-- "2" Motor : left, right
+Tank o-- Battery
 
 note right of Controls
   Maps keys to tank actions:
   W/S forward/back, A/D spin,
-  space brake, X E-stop, Q quit.
+  space brake, X E-stop.
 end note
 note bottom of HBridgeMotor
   Two kinds of motor driver, based on
