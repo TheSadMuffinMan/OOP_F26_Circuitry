@@ -56,6 +56,22 @@ whole simulation runs on one machine.
 - **Messages are shown as plain text.** `TankView` wraps its text in a Rich
   `Text` so square brackets in a message aren't read as Textual markup.
 
+## Design patterns
+
+- **Strategy: `Motor`.** `HBridgeMotor` and `DRV8833Motor` are two
+  interchangeable ways of turning a requested speed into an applied one.
+  `Tank` is given its motors and calls `set_speed()` without knowing which
+  kind it has. The game uses `HBridgeMotor`; changing that only touches
+  `app.py` (the import and the line that builds the tank), never `Tank`.
+- **MVC: `Tank`, `TankView`, `Controls`.** `Tank` (with its motors and
+  battery) is the model and knows nothing about keys or the screen.
+  `TankView` is the view and only reads the tank. `Controls` is the
+  controller and turns key presses into tank commands. `TankApp` connects
+  them: it passes keys in and redraws the view each frame.
+- **Facade: `TankSim`.** `TankSim.step(key, dt)` is one call that runs a
+  whole frame: it handles the key, updates the tank, and picks the status
+  message. `TankApp` doesn't need to know the order of those steps.
+
 ## Source material
 
 `raw-reference/` holds a read-only copy of the original Arduino code. It is a
